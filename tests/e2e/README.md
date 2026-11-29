@@ -12,29 +12,23 @@ Folder ini berisi automated functional / end-to-end (E2E) test menggunakan **Sel
    npm install
    ```
 
-## Cara Menjalankan Smoke Test ("Home terbuka")
+## Cara Menjalankan Test E2E
 
-### Opsi 1: Otomatis (langsung jalankan script)
-Script akan mendeteksi apakah Vite dev server sudah aktif di `http://localhost:5173`. Jika belum, script menyalakan server sementara lalu mematikannya kembali setelah test selesai.
-
+### 1. Smoke Test ("Home terbuka" — `W1-FAIZ-02`)
 ```bash
 npm run test:e2e
 ```
-
-Atau jalankan langsung dengan Node:
+Atau langsung via Node:
 ```bash
 node tests/e2e/smoke.home.test.js
 ```
 
-### Opsi 2: Menggunakan server yang sudah berjalan
-1. Jalankan aplikasi di terminal pertama:
-   ```bash
-   npm run dev
-   ```
-2. Jalankan smoke test di terminal kedua:
-   ```bash
-   npm run test:e2e
-   ```
+### 2. Test Navigasi & Halaman Home (`W2-FAIZ-03`)
+```bash
+node tests/e2e/navigation.test.js
+```
+
+> **Catatan:** Seluruh skrip E2E otomatis mendeteksi apakah Vite dev server sudah berjalan di `http://localhost:5173`. Jika belum, skrip menyalakan server sementara dan mematikannya kembali setelah test selesai.
 
 ## Opsi Environment Variable
 
@@ -46,9 +40,13 @@ node tests/e2e/smoke.home.test.js
 
 Contoh menjalankan di Edge dengan jendela browser terlihat (PowerShell):
 ```powershell
-$env:E2E_BROWSER="edge"; $env:E2E_HEADLESS="false"; npm run test:e2e
+$env:E2E_BROWSER="edge"; $env:E2E_HEADLESS="false"; node tests/e2e/navigation.test.js
 ```
 
-## Cakupan Saat Ini (Minggu 1 - `W1-FAIZ-02`)
+## Daftar File Pengujian
 
-- `smoke.home.test.js`: Memverifikasi halaman Home (`/`) terbuka, elemen `<main>` dan heading tampil, serta `<title>` halaman sesuai.
+- `helpers.js`: Helper bersama untuk server lokal Vite dan inisialisasi WebDriver Chrome/Edge.
+- `smoke.home.test.js` (**Minggu 1 - `W1-FAIZ-02`**): Memverifikasi halaman Home (`/`) terbuka, `<main>` dan heading tampil, serta `<title>` sesuai.
+- `navigation.test.js` (**Minggu 2 - `W2-FAIZ-03`**):
+  1. Skenario navigasi Navbar antar halaman (`Home -> About Team -> Project Showcase -> Contact -> Home`).
+  2. Skenario halaman Home (Hero identitas tim, 3 fokus tim, section Highlight Project / state, dan klik CTA menuju `/projects`).
