@@ -1,0 +1,46 @@
+{
+  "member": {
+    "name": "Aldinda Cinta Lestari",
+    "role": "IT Governance & Information Security",
+    "skema": "IT Governance",
+    "skills": [
+      "IT Governance",
+      "ISO/IEC 27001:2022",
+      "Information Security Management System (ISMS)",
+      "IT Risk Management",
+      "Risk Assessment & Risk Treatment",
+      "SOP Development",
+      "IT Documentation & Quality Assurance"
+    ],
+    "avatar": "/images/members/aldinda.webp",
+    "bio": "Aldinda adalah mahasiswa Sistem Informasi Universitas Telkom yang berfokus pada tata kelola teknologi informasi dan keamanan informasi. Ia magang di Unit IT Governance, Quality Assurance & Project Management Office (PMO) PT Kimia Farma (Persero) Tbk. Di sana ia menyusun dokumentasi ISMS, mengelola risiko TI, mereview SOP, serta mendokumentasikan dan menjamin kualitas proyek teknologi informasi.",
+    "github": "https://github.com/aldindacl",
+    "linkedin": "https://www.linkedin.com/in/aldinda-cinta-lestari/",
+    "email": "cintaaldinda@gmail.com"
+  },
+  "project": {
+    "title": "Penyusunan Dokumen Pendukung Information Security Management System (ISMS) Berdasarkan Standar ISO/IEC 27001:2022 pada PT Kimia Farma Tbk",
+    "summary": "Proyek ini menyusun dokumen pendukung ISMS berdasarkan ISO/IEC 27001:2022 untuk PT Kimia Farma Tbk. Dokumen tersebut terdiri dari Asset Register, Risk Register, Risk Treatment Plan, Annex A Control Mapping, dan Statement of Applicability (SoA). Perusahaan menggunakannya untuk mengelola risiko keamanan informasi dan mempersiapkan assessment sertifikasi.",
+    "category": "Security",
+    "technologies": [
+      "ISO/IEC 27001:2022",
+      "Information Security Management System (ISMS)",
+      "IT Risk Management",
+      "Microsoft Excel"
+    ],
+    "background": "Keamanan informasi memerlukan dokumentasi yang terstruktur dan saling terhubung, mulai dari identifikasi aset dan penilaian risiko hingga penentuan kontrol. PT Kimia Farma Tbk menerapkan ISO/IEC 27001:2022, sehingga perusahaan membutuhkan dokumen pendukung ISMS yang konsisten dengan persyaratan standar tersebut.",
+    "goal": "Menyusun dokumentasi pendukung ISMS yang sistematis dan terintegrasi, sebagai dasar pengelolaan risiko keamanan informasi serta pemenuhan kebutuhan assessment dan persiapan sertifikasi ISO/IEC 27001:2022.",
+    "features": [
+      "Asset Register: Mengidentifikasi dan mengelompokkan aset informasi berdasarkan kategori, kepemilikan, penilaian Confidentiality, Integrity, dan Availability (CIA), serta tingkat kritikalitas.",
+      "Risk Register: Mengidentifikasi ancaman dan kerentanan, lalu menilai risiko berdasarkan Likelihood dan Impact.",
+      "Risk Treatment Plan: Menetapkan opsi penanganan risiko, tindakan mitigasi, penanggung jawab, target penyelesaian, dan risiko residual.",
+      "Annex A Control Mapping & SoA: Memetakan risiko ke kontrol keamanan ISO/IEC 27001:2022, serta mencatat status implementasi dan kebutuhan bukti pendukung setiap kontrol."
+    ],
+    "screenshots": [
+      "/images/projects/aldinda-project-1.webp"
+    ],
+    "contribution": "Aldinda menyusun dan menganalisis dokumen pendukung ISMS serta memodelkan proses bisnisnya. Ia juga mengerjakan aktivitas IT Governance lain, yaitu review dan penyelarasan SOP, peninjauan Gap Analysis ISO/IEC 27001:2022, dokumentasi Corrective Action Plan, penyesuaian dokumen SIT, UAT, dan HRIS, serta pemenuhan kebutuhan dokumentasi proyek ERP.",
+    "repoUrl": "",
+    "demoUrl": ""
+  }
+}
