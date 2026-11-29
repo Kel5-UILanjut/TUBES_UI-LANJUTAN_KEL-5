@@ -102,3 +102,15 @@ Interceptor pada instance Axios menormalisasi seluruh error menjadi objek `Error
    - `GET https://<project-id>.mockapi.io/api/v1/projects`
 4. Salin `.env.example` menjadi `.env`, lalu isi `VITE_API_BASE_URL` dengan URL project MockAPI tersebut.
 5. Tambahkan `VITE_API_BASE_URL` juga di Environment Variables pada dashboard Vercel.
+
+## 6. Seed Data dari Repo (`scripts/seed.js`)
+
+Sumber kebenaran data berada di `docs/project-data/*.json`. Script `scripts/seed.js` (Node 18+) melakukan validasi schema & file gambar di `public/`, menghapus data lama di `/projects` dan `/members`, lalu mengunggah ulang data beserta relasi `memberId`.
+
+```bash
+# Validasi seluruh JSON & cek keberadaan gambar tanpa menyentuh MockAPI
+npm run seed -- --dry-run
+
+# Reset dan isi ulang data MockAPI dari docs/project-data/*.json (membutuhkan .env)
+npm run seed
+```
