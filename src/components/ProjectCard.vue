@@ -1,0 +1,140 @@
+<script setup>
+import { computed, ref, watch } from 'vue'
+
+const props = defineProps({
+  project: {
+    type: Object,
+    required: true,
+  },
+})
+
+const MAX_VISIBLE_TECHS = 4
+
+const imageError = ref(false)
+
+const thumbnailSrc = computed(() => {
+  if (Array.isArray(props.project?.screenshots) && props.project.screenshots.length > 0) {
+    return props.project.screenshots[0]
+  }
+  return ''
+})
+
+watch(thumbnailSrc, () => {
+  imageError.value = false
+})
+
+const hasThumbnail = computed(() => Boolean(thumbnailSrc.value) && !imageError.value)
+
+const projectTitle = computed(() => props.project?.title?.trim() || 'Judul Project')
+const projectSummary = computed(() => props.project?.summary?.trim() || '')
+const projectCategory = computed(() => props.project?.category?.trim() || '')
+
+const techList = computed(() =>
+  Array.isArray(props.project?.technologies) ? props.project.technologies.filter(Boolean) : []
+)
+const visibleTechs = computed(() => techList.value.slice(0, MAX_VISIBLE_TECHS))
+const extraTechsCount = computed(() => Math.max(0, techList.value.length - MAX_VISIBLE_TECHS))
+
+const hasId = computed(
+  () => props.project?.id !== undefined && props.project?.id !== null && props.project?.id !== ''
+)
+const detailRoute = computed(() => (hasId.value ? `/projects/${props.project.id}` : '/projects'))
+</script>
+
+<template>
+  <router-link
+    :to="detailRoute"
+    class="group flex h-full flex-col overflow-hidden rounded-card border border-neutral-200 bg-white shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-primary-200 hover:shadow-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-500"
+  >
+    <!-- Thumbnail (screenshots[0] dengan fallback placeholder) -->
+    <div class="relative aspect-video w-full overflow-hidden bg-neutral-100">
+      <img
+        v-if="hasThumbnail"
+        :src="thumbnailSrc"
+        :alt="`Thumbnail ${projectTitle}`"
+        class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
+        loading="lazy"
+        @error="imageError = true"
+      />
+      <div
+        v-else
+        class="flex h-full w-full flex-col items-center justify-center gap-2 bg-neutral-100 text-neutral-400"
+        aria-label="Gambar project tidak tersedia"
+      >
+        <svg
+          class="h-10 w-10"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.5"
+          aria-hidden="true"
+        >
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            d="m2.25 15.75 5.159-5.159a2.25 2.25 0 0 1 3.182 0l5.159 5.159m-1.5-1.5 1.409-1.409a2.25 2.25 0 0 1 3.182 0l2.909 2.909m-18 3.75h16.5a1.5 1.5 0 0 0 1.5-1.5V6a1.5 1.5 0 0 0-1.5-1.5H3.75A1.5 1.5 0 0 0 2.25 6v12a1.5 1.5 0 0 0 1.5 1.5Zm10.5-11.25h.008v.008h-.008V8.25Zm.375 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Z"
+          />
+        </svg>
+        <span class="font-body text-xs font-medium">Preview tidak tersedia</span>
+      </div>
+
+      <!-- Badge Kategori -->
+      <span
+        v-if="projectCategory"
+        class="badge-category absolute left-3 top-3 shadow-sm"
+      >
+        {{ projectCategory }}
+      </span>
+    </div>
+
+    <!-- Konten Card -->
+    <div class="flex flex-1 flex-col p-5">
+      <h3
+        class="line-clamp-2 font-heading text-lg font-semibold text-neutral-900 transition-colors group-hover:text-primary-600"
+      >
+        {{ projectTitle }}
+      </h3>
+
+      <p
+        v-if="projectSummary"
+        class="mt-2 line-clamp-3 font-body text-sm leading-relaxed text-neutral-600"
+      >
+        {{ projectSummary }}
+      </p>
+
+      <!-- Tag Teknologi -->
+      <ul
+        v-if="techList.length > 0"
+        class="mt-4 flex flex-wrap gap-1.5"
+        aria-label="Teknologi yang digunakan"
+      >
+        <li
+          v-for="tech in visibleTechs"
+          :key="tech"
+          class="rounded-badge bg-neutral-100 px-2.5 py-0.5 font-body text-xs font-medium text-neutral-700"
+        >
+          {{ tech }}
+        </li>
+        <li
+          v-if="extraTechsCount > 0"
+          class="rounded-badge bg-neutral-100 px-2.5 py-0.5 font-body text-xs font-medium text-neutral-500"
+        >
+          +{{ extraTechsCount }}
+        </li>
+      </ul>
+
+      <!-- CTA Footer -->
+      <div class="mt-auto flex items-center justify-between border-t border-neutral-100 pt-4">
+        <span class="font-body text-sm font-semibold text-primary-600 group-hover:text-primary-700">
+          Lihat Detail
+        </span>
+        <span
+          class="font-body text-sm font-semibold text-primary-600 transition-transform duration-150 group-hover:translate-x-1"
+          aria-hidden="true"
+        >
+          &rarr;
+        </span>
+      </div>
+    </div>
+  </router-link>
+</template>

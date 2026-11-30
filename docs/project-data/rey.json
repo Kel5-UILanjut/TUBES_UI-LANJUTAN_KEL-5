@@ -1,47 +1,44 @@
 {
   "member": {
     "name": "Reynaldy",
-    "role": "API + Deployment",
+    "role": "Fullstack Developer",
     "skema": "Programming",
     "skills": [
-      "Vue 3",
-      "Axios",
-      "REST API",
       "Node.js",
-      "Vercel",
-      "Vitest"
+      "Next.js",
+      "Express.js",
+      "System Analyst",
+      "System Design",
+      "UML Modelling"
     ],
     "avatar": "/images/members/rey.webp",
-    "bio": "Developer pada skema Programming yang bertanggung jawab atas integrasi MockAPI, service layer Axios, penanganan state loading/error/empty, halaman Project Detail, serta deployment di Vercel.",
-    "github": "https://github.com/reynaldy",
-    "linkedin": "https://linkedin.com/in/reynaldy",
+    "bio": "Developer pada skema Programming yang berperan sebagai fullstack developer dalam membangun sistem informasi manajemen Kerja Praktik (KP) berbasis web, mencakup analisis dan perancangan sistem, pengembangan antarmuka dengan Next.js, serta pembangunan layanan backend menggunakan Node.js dan Express.js.",
+    "github": "https://github.com/reynaldy234",
+    "linkedin": "https://www.linkedin.com/in/reynaldyirsyad/",
     "email": "reynaldy@example.com"
   },
   "project": {
-    "title": "API Gateway & Deployment Monitor",
-    "summary": "Dashboard pemantauan kesehatan endpoint REST API, latensi respons, dan status deployment aplikasi web secara terstruktur.",
+    "title": "Sistem Informasi Manajemen Kerja Praktik (KP)",
+    "summary": "Aplikasi web untuk mengelola proses Kerja Praktik secara terpusat, mulai dari pendaftaran KP oleh mahasiswa, pemantauan progres oleh dosen pembimbing, hingga penilaian oleh mentor.",
     "category": "Web",
     "technologies": [
-      "Vue 3",
-      "Axios",
-      "Tailwind CSS",
       "Node.js",
-      "Vercel"
+      "Next.js",
+      "Express.js"
     ],
-    "background": "Dalam pengembangan aplikasi frontend yang terhubung ke layanan eksternal, perubahan status endpoint dan kegagalan deployment sering terlambat terdeteksi tanpa pemantauan terpusat.",
-    "goal": "Menyediakan antarmuka ringan untuk memeriksa ketersediaan endpoint API, melihat ringkasan status HTTP, dan memantau riwayat rilis deployment.",
+    "background": "Pengelolaan Kerja Praktik yang melibatkan mahasiswa, dosen pembimbing, dan mentor lapangan sering dilakukan secara manual dan tersebar, sehingga pemantauan progres dan proses penilaian menjadi kurang efisien dan sulit ditelusuri.",
+    "goal": "Menyediakan platform terpadu yang memudahkan mahasiswa mengajukan dan melaporkan KP, dosen memantau progres bimbingan, serta mentor memberikan penilaian secara terstruktur.",
     "features": [
-      "Pemantauan status HTTP endpoint (200, 4xx, 5xx) dan waktu respons",
-      "Penanganan state loading, error terstruktur, dan empty state",
-      "Riwayat log deployment dan konfigurasi environment variable",
-      "Filter endpoint berdasarkan kategori layanan dan status"
+      "Pengajuan pendaftaran KP dan unggah hasil KP oleh mahasiswa",
+      "Pemantauan progres KP mahasiswa bimbingan oleh dosen, termasuk status pengajuan hasil KP",
+      "Pengisian nilai mahasiswa bimbingan oleh mentor",
+      "Penampilan nilai KP bagi dosen pembimbing"
     ],
     "screenshots": [
-      "/images/projects/rey-project-1.webp",
-      "/images/projects/rey-project-2.webp"
+      "/images/projects/rey-project-1.webp"
     ],
-    "contribution": "Merancang arsitektur service layer Axios dengan normalisasi error, mengonfigurasi pipeline deployment Vercel beserta SPA rewrite rules, dan membangun antarmuka detail monitoring.",
-    "repoUrl": "https://github.com/reynaldy/api-deployment-monitor",
+    "contribution": "Berperan sebagai fullstack developer yang melakukan analisis kebutuhan dan perancangan sistem dengan pemodelan UML, mengembangkan antarmuka pengguna dengan Next.js, serta membangun REST API dan logika bisnis backend menggunakan Node.js dan Express.js.",
+    "repoUrl": "",
     "demoUrl": ""
   }
 }
