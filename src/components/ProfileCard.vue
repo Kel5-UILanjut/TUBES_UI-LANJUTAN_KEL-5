@@ -21,11 +21,19 @@ const SKEMA_BADGE_CLASSES = {
 }
 
 const imageError = ref(false)
+const isSkillsExpanded = ref(false)
 
 watch(
   () => props.member?.avatar,
   () => {
     imageError.value = false
+  }
+)
+
+watch(
+  () => props.member?.skills,
+  () => {
+    isSkillsExpanded.value = false
   }
 )
 
@@ -50,9 +58,11 @@ const skillsList = computed(() =>
   Array.isArray(props.member?.skills) ? props.member.skills.filter(Boolean) : []
 )
 
-const visibleSkills = computed(() => skillsList.value.slice(0, MAX_VISIBLE_SKILLS))
 const extraSkillsCount = computed(() =>
   Math.max(0, skillsList.value.length - MAX_VISIBLE_SKILLS)
+)
+const visibleSkills = computed(() =>
+  isSkillsExpanded.value ? skillsList.value : skillsList.value.slice(0, MAX_VISIBLE_SKILLS)
 )
 
 const hasProjectId = computed(
@@ -126,11 +136,15 @@ const projectRoute = computed(() => (hasProjectId.value ? `/projects/${props.pro
         >
           {{ skill }}
         </li>
-        <li
-          v-if="extraSkillsCount > 0"
-          class="rounded-badge bg-neutral-100 px-2.5 py-1 font-body text-xs font-medium text-neutral-500"
-        >
-          +{{ extraSkillsCount }} lainnya
+        <li v-if="extraSkillsCount > 0">
+          <button
+            type="button"
+            :aria-expanded="isSkillsExpanded"
+            class="cursor-pointer rounded-badge bg-neutral-100 px-2.5 py-1 font-body text-xs font-medium text-primary-600 transition-colors hover:bg-primary-50 hover:text-primary-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-500"
+            @click="isSkillsExpanded = !isSkillsExpanded"
+          >
+            {{ isSkillsExpanded ? 'Sembunyikan' : `+${extraSkillsCount} lainnya` }}
+          </button>
         </li>
       </ul>
     </div>
