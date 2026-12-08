@@ -54,13 +54,13 @@
     margin: 0;
   }
 
-  a {
+  :where(a) {
     color: theme('colors.primary.600');
     text-decoration: none;
     transition: color 0.15s ease;
   }
 
-  a:hover {
+  :where(a:hover) {
     color: theme('colors.primary.700');
   }
 

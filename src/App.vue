@@ -1,6 +1,7 @@
 <script setup>
 import { watch } from 'vue'
 import { useRoute } from 'vue-router'
+import PageBreadcrumb from '@/components/PageBreadcrumb.vue'
 
 const route = useRoute()
 
@@ -56,6 +57,7 @@ watch(
     </header>
 
     <main class="flex-grow max-w-6xl w-full mx-auto px-4 py-8">
+      <PageBreadcrumb />
       <router-view />
     </main>
 
