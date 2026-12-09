@@ -29,24 +29,38 @@ async function waitForServer(url, timeoutMs = 20000) {
   throw new Error(`Dev server tidak merespons di ${url} dalam ${timeoutMs}ms`)
 }
 
-function startLocalViteServer() {
+function startLocalViteServer({ port = 5173, extraEnv = {} } = {}) {
   const viteBin = path.resolve('node_modules/vite/bin/vite.js')
-  return spawn(process.execPath, [viteBin, '--port', '5173', '--strictPort'], {
+  return spawn(process.execPath, [viteBin, '--port', String(port), '--strictPort'], {
     stdio: 'ignore',
     detached: false,
+    env: { ...process.env, ...extraEnv },
   })
 }
 
-export async function ensureServer() {
-  const alreadyRunning = await isServerReachable(BASE_URL)
+export async function ensureServer({
+  baseUrl = BASE_URL,
+  port = 5173,
+  extraEnv = {},
+  forceNewServer = false,
+} = {}) {
+  const hasCustomEnv = Object.keys(extraEnv).length > 0
+  if (forceNewServer || hasCustomEnv) {
+    console.log(`[E2E] Menyalakan Vite sementara di ${baseUrl}...`)
+    const serverProcess = startLocalViteServer({ port, extraEnv })
+    await waitForServer(baseUrl)
+    return serverProcess
+  }
+
+  const alreadyRunning = await isServerReachable(baseUrl)
   if (!alreadyRunning && !process.env.E2E_BASE_URL) {
-    console.log(`[E2E] Server lokal belum berjalan, menyalakan Vite di ${BASE_URL}...`)
-    const serverProcess = startLocalViteServer()
-    await waitForServer(BASE_URL)
+    console.log(`[E2E] Server lokal belum berjalan, menyalakan Vite di ${baseUrl}...`)
+    const serverProcess = startLocalViteServer({ port })
+    await waitForServer(baseUrl)
     return serverProcess
   }
   if (!alreadyRunning) {
-    throw new Error(`Target URL ${BASE_URL} tidak dapat diakses`)
+    throw new Error(`Target URL ${baseUrl} tidak dapat diakses`)
   }
   return null
 }
@@ -75,4 +89,24 @@ export async function createDriver() {
     options.addArguments('--headless=new', '--disable-gpu', '--no-sandbox', '--window-size=1280,800')
   }
   return new Builder().forBrowser('chrome').setChromeOptions(options).build()
+}
+
+export async function runScenario(results, name, fn) {
+  try {
+    const detail = await fn()
+    results.push({ name, passed: true, detail: detail || 'OK' })
+    console.log(`[PASS] ${name}${detail ? ` — ${detail}` : ''}`)
+  } catch (err) {
+    results.push({ name, passed: false, detail: err.message })
+    console.error(`[FAIL] ${name} — ${err.message}`)
+  }
+}
+
+export function printSummaryAndSetExitCode(suiteName, results) {
+  const passed = results.filter((r) => r.passed).length
+  const failed = results.length - passed
+  console.log(`\n[SUMMARY] ${suiteName}: ${passed}/${results.length} skenario pass, ${failed} fail`)
+  if (failed > 0) {
+    process.exitCode = 1
+  }
 }
