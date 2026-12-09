@@ -1,6 +1,6 @@
 import axios from 'axios'
 
-const DEFAULT_TIMEOUT_MS = 10000
+export const DEFAULT_TIMEOUT_MS = 20000
 
 const STATUS_MESSAGES = {
   400: 'Permintaan tidak valid.',
@@ -92,7 +92,24 @@ const api = axios.create({
 
 api.interceptors.response.use(
   (response) => response,
-  (error) => Promise.reject(normalizeApiError(error))
+  async (error) => {
+    const config = error?.config
+    const normalized = normalizeApiError(error)
+
+    // Retry otomatis 1x untuk request GET yang terkena timeout (mis. cold start MockAPI)
+    if (
+      normalized.isTimeout &&
+      config &&
+      String(config.method || 'get').toLowerCase() === 'get' &&
+      !config._retried
+    ) {
+      config._retried = true
+      await new Promise((resolve) => setTimeout(resolve, 400))
+      return api.request(config)
+    }
+
+    return Promise.reject(normalized)
+  }
 )
 
 export { api }

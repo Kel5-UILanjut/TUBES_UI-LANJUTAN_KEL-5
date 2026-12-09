@@ -3,17 +3,13 @@ import { computed, onMounted, ref, watch } from 'vue'
 import { useRoute } from 'vue-router'
 import { useMembersStore } from '@/stores/members'
 import { useProjectsStore } from '@/stores/projects'
-import BaseModal from '@/components/BaseModal.vue'
+import ImageGallery from '@/components/ImageGallery.vue'
 import StateMessage from '@/components/StateMessage.vue'
 
 const route = useRoute()
 const projectsStore = useProjectsStore()
 const membersStore = useMembersStore()
 
-// State untuk stub galeri sementara (hingga W3-SHAFA-01 / ImageGallery.vue tersedia)
-const isPreviewOpen = ref(false)
-const activeImageIndex = ref(0)
-const failedImages = ref({})
 const memberAvatarFailed = ref(false)
 
 const projectId = computed(() => String(route.params.id ?? '').trim())
@@ -55,13 +51,8 @@ const creatorInitials = computed(() => {
   return `${parts[0][0]}${parts[1][0]}`.toUpperCase()
 })
 
-const activePreviewSrc = computed(() => screenshots.value[activeImageIndex.value] || '')
-
 async function loadProjectDetail(force = false) {
-  failedImages.value = {}
   memberAvatarFailed.value = false
-  isPreviewOpen.value = false
-  activeImageIndex.value = 0
 
   const loadedProject = await projectsStore.fetchById(projectId.value, { force })
 
@@ -73,26 +64,6 @@ async function loadProjectDetail(force = false) {
       await membersStore.fetchById(loadedProject.memberId, { force })
     }
   }
-}
-
-function openPreview(index) {
-  activeImageIndex.value = index
-  isPreviewOpen.value = true
-}
-
-function showPrevImage() {
-  if (screenshots.value.length <= 1) return
-  activeImageIndex.value =
-    (activeImageIndex.value - 1 + screenshots.value.length) % screenshots.value.length
-}
-
-function showNextImage() {
-  if (screenshots.value.length <= 1) return
-  activeImageIndex.value = (activeImageIndex.value + 1) % screenshots.value.length
-}
-
-function markImageError(src) {
-  failedImages.value = { ...failedImages.value, [src]: true }
 }
 
 onMounted(() => {
@@ -262,9 +233,9 @@ watch(projectId, (newId, oldId) => {
             </p>
           </div>
 
-          <!-- Galeri Screenshot (Stub sementara hingga W3-SHAFA-01 / ImageGallery.vue selesai) -->
+          <!-- Galeri Screenshot (ImageGallery - W3-SHAFA-01) -->
           <div class="rounded-card border border-neutral-200 bg-white p-6 shadow-sm">
-            <div class="flex items-center justify-between gap-2">
+            <div class="mb-4 flex items-center justify-between gap-2">
               <h2 class="font-heading text-xl font-semibold text-neutral-900">
                 Galeri Screenshot
               </h2>
@@ -273,40 +244,7 @@ watch(projectId, (newId, oldId) => {
               </span>
             </div>
 
-            <div
-              v-if="screenshots.length > 0"
-              class="mt-4 grid gap-4"
-              :class="screenshots.length > 1 ? 'grid-cols-1 sm:grid-cols-2' : 'grid-cols-1'"
-            >
-              <button
-                v-for="(src, index) in screenshots"
-                :key="`${src}-${index}`"
-                type="button"
-                class="group relative aspect-video overflow-hidden rounded-card border border-neutral-200 bg-neutral-100 text-left transition-shadow hover:shadow-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-500"
-                :aria-label="`Perbesar screenshot ${index + 1} untuk ${project.title}`"
-                @click="openPreview(index)"
-              >
-                <img
-                  v-if="!failedImages[src]"
-                  :src="src"
-                  :alt="`Screenshot ${index + 1} - ${project.title}`"
-                  class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
-                  loading="lazy"
-                  @error="markImageError(src)"
-                />
-                <div
-                  v-else
-                  class="flex h-full w-full flex-col items-center justify-center gap-1 p-4 text-center text-neutral-500"
-                >
-                  <span class="font-body text-xs font-medium">Gambar tidak dapat dimuat</span>
-                  <span class="font-body text-[11px] text-neutral-400">{{ src }}</span>
-                </div>
-              </button>
-            </div>
-
-            <p v-else class="mt-3 font-body text-sm text-neutral-500">
-              Belum ada screenshot untuk project ini.
-            </p>
+            <ImageGallery :images="screenshots" :project-title="project.title" />
           </div>
         </div>
 
@@ -407,50 +345,5 @@ watch(projectId, (newId, oldId) => {
         </aside>
       </div>
     </template>
-
-    <!-- Modal Preview Screenshot (Stub sementara hingga W3-SHAFA-01 selesai) -->
-    <BaseModal
-      v-model="isPreviewOpen"
-      :title="`Preview Screenshot (${activeImageIndex + 1}/${screenshots.length})`"
-      max-width-class="max-w-4xl"
-    >
-      <div class="space-y-4">
-        <div class="overflow-hidden rounded-card border border-neutral-200 bg-neutral-100">
-          <img
-            v-if="activePreviewSrc && !failedImages[activePreviewSrc]"
-            :src="activePreviewSrc"
-            :alt="`Preview screenshot ${activeImageIndex + 1} - ${project?.title || 'Project'}`"
-            class="max-h-[65vh] w-full object-contain"
-            @error="markImageError(activePreviewSrc)"
-          />
-          <div
-            v-else
-            class="flex h-64 items-center justify-center text-sm text-neutral-500"
-          >
-            Gambar tidak tersedia untuk ditampilkan.
-          </div>
-        </div>
-
-        <div v-if="screenshots.length > 1" class="flex items-center justify-between">
-          <button
-            type="button"
-            class="rounded-button border border-neutral-200 px-4 py-2 font-body text-sm font-medium text-neutral-700 hover:bg-neutral-100"
-            @click="showPrevImage"
-          >
-            &larr; Sebelumnya
-          </button>
-          <span class="font-body text-xs text-neutral-500">
-            {{ activeImageIndex + 1 }} dari {{ screenshots.length }}
-          </span>
-          <button
-            type="button"
-            class="rounded-button border border-neutral-200 px-4 py-2 font-body text-sm font-medium text-neutral-700 hover:bg-neutral-100"
-            @click="showNextImage"
-          >
-            Berikutnya &rarr;
-          </button>
-        </div>
-      </div>
-    </BaseModal>
   </section>
 </template>

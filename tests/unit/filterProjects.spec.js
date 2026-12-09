@@ -6,7 +6,7 @@ import { useMembersStore } from '@/stores/members'
 import { useFilterStore } from '@/stores/filter'
 import projectsService from '@/services/projectsService'
 import membersService from '@/services/membersService'
-import { normalizeApiError } from '@/services/api'
+import { DEFAULT_TIMEOUT_MS, normalizeApiError } from '@/services/api'
 
 const SAMPLE_PROJECTS = [
   {
@@ -174,26 +174,48 @@ describe('Pinia stores (status data, error handling, dan filter)', () => {
   })
 })
 
-describe('normalizeApiError (W3-REY-03)', () => {
-  it('menghasilkan pesan jelas untuk error timeout dan jaringan putus', () => {
+describe('normalizeApiError (W3-REY-03 & BUG-007)', () => {
+  it('memiliki timeout minimal 20 detik untuk mengakomodasi cold start MockAPI', () => {
+    expect(DEFAULT_TIMEOUT_MS).toBeGreaterThanOrEqual(20000)
+  })
+
+  it('menghasilkan pesan jelas untuk error timeout, jaringan putus, 404, dan 500', () => {
     const timeoutAxiosErr = {
       isAxiosError: true,
       code: 'ECONNABORTED',
-      message: 'timeout of 10000ms exceeded',
+      message: 'timeout of 20000ms exceeded',
     }
     const networkAxiosErr = {
       isAxiosError: true,
       code: 'ERR_NETWORK',
       message: 'Network Error',
     }
+    const notFoundAxiosErr = {
+      isAxiosError: true,
+      response: { status: 404 },
+      message: 'Request failed with status code 404',
+    }
+    const serverAxiosErr = {
+      isAxiosError: true,
+      response: { status: 500 },
+      message: 'Request failed with status code 500',
+    }
 
     const timeoutResult = normalizeApiError(timeoutAxiosErr)
     const networkResult = normalizeApiError(networkAxiosErr)
+    const notFoundResult = normalizeApiError(notFoundAxiosErr)
+    const serverResult = normalizeApiError(serverAxiosErr)
 
     expect(timeoutResult.isTimeout).toBe(true)
     expect(timeoutResult.message).toContain('batas waktu')
 
     expect(networkResult.isNetworkError).toBe(true)
     expect(networkResult.message).toContain('Tidak dapat terhubung')
+
+    expect(notFoundResult.isNotFound).toBe(true)
+    expect(notFoundResult.status).toBe(404)
+
+    expect(serverResult.status).toBe(500)
+    expect(serverResult.message).toContain('server')
   })
 })
