@@ -40,7 +40,7 @@ const contactLinks = [
             >
               K5
             </span>
-            <span>&lt;TeamPortfolio /&gt;</span>
+            <span>Project_UI Lanjut_Web_Porto_Kel5</span>
           </router-link>
           <p class="mt-3 max-w-xs font-body text-sm leading-relaxed text-neutral-600">
             Portofolio resmi Kelompok 5 mata kuliah UI Lanjut yang menampilkan profil anggota,
@@ -102,7 +102,7 @@ const contactLinks = [
       <div
         class="flex flex-col items-center justify-between gap-2 text-center font-body text-xs text-neutral-500 sm:flex-row sm:text-left"
       >
-        <p>&copy; {{ currentYear }} Team Portfolio Kelompok 5 &mdash; Tugas Besar UI Lanjut.</p>
+        <p>&copy; {{ currentYear }} Kelompok 5 - Tugas Besar UI Lanjut.</p>
         <p>Dibangun dengan Vue 3, Tailwind CSS, Pinia, dan Selenium WebDriver.</p>
       </div>
     </div>

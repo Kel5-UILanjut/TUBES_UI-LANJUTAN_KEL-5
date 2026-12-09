@@ -71,7 +71,7 @@ onMounted(() => {
           <div class="mt-7 flex flex-wrap items-center gap-3">
             <router-link
               to="/projects"
-              class="inline-flex items-center justify-center gap-2 rounded-button bg-primary-600 px-5 py-2.5 font-body text-sm font-semibold text-white transition-colors hover:bg-primary-700"
+              class="inline-flex items-center justify-center gap-2 rounded-button bg-primary-600 px-5 py-2.5 font-body text-sm font-semibold text-white transition-colors hover:bg-primary-700 hover:text-white"
             >
               <span>Lihat Project Kami</span>
               <span aria-hidden="true">&rarr;</span>

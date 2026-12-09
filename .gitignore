@@ -30,3 +30,6 @@ dist-ssr
 
 # AI Agent / PRD context file (Sesuai PRD Bagian 1 & T1-RICO-01: jangan di-commit)
 PRD.md
+
+# Wireframes
+docs/wireframes/

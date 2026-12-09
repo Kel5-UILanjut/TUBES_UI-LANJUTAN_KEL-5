@@ -1,6 +1,7 @@
 <script setup>
 import { watch } from 'vue'
 import { useRoute } from 'vue-router'
+import PageBreadcrumb from '@/components/PageBreadcrumb.vue'
 
 const route = useRoute()
 
@@ -35,7 +36,7 @@ watch(
     <header class="bg-white border-b border-gray-200 sticky top-0 z-50">
       <div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between">
         <router-link to="/" class="flex items-center gap-2 font-bold text-lg text-blue-600">
-          <span>&lt;TeamPortfolio /&gt;</span>
+          <span>Project_UI Lanjut_Web_Porto_Kel5</span>
         </router-link>
         <nav aria-label="Navigasi utama" class="flex items-center gap-1 sm:gap-4 text-sm font-medium">
           <router-link
@@ -56,13 +57,14 @@ watch(
     </header>
 
     <main class="flex-grow max-w-6xl w-full mx-auto px-4 py-8">
+      <PageBreadcrumb />
       <router-view />
     </main>
 
     <!-- TODO: Ganti footer placeholder dengan <FooterBar /> setelah W2-FAIZ-01 ter-merge -->
     <footer class="bg-white border-t border-gray-200 py-6 text-center text-sm text-gray-500">
       <div class="max-w-6xl mx-auto px-4">
-        <p>&copy; 2026 Team Portfolio - Tugas Besar UI Lanjut. Dikelola oleh Rico &amp; Tim.</p>
+        <p>&copy; 2026 Kelompok 5 - Tugas Besar UI Lanjut.</p>
       </div>
     </footer>
   </div>
