@@ -64,7 +64,7 @@ onBeforeUnmount(() => {
         >
           K5
         </span>
-        <span>&lt;TeamPortfolio /&gt;</span>
+        <span>Project_UI Lanjut_Web_Porto_Kel5</span>
       </router-link>
 
       <!-- Navigasi Desktop -->
