@@ -65,6 +65,15 @@ const visibleSkills = computed(() =>
   isSkillsExpanded.value ? skillsList.value : skillsList.value.slice(0, MAX_VISIBLE_SKILLS)
 )
 
+const hasMemberId = computed(
+  () =>
+    props.member?.id !== '' &&
+    props.member?.id !== null &&
+    props.member?.id !== undefined
+)
+
+const profileRoute = computed(() => (hasMemberId.value ? `/about/${props.member.id}` : ''))
+
 const hasProjectId = computed(
   () => props.projectId !== '' && props.projectId !== null && props.projectId !== undefined
 )
@@ -149,11 +158,11 @@ const projectRoute = computed(() => (hasProjectId.value ? `/projects/${props.pro
       </ul>
     </div>
 
-    <!-- Footer: Link Sosial + Tombol Menuju Project -->
+    <!-- Footer: Link Sosial + Tombol Profil & Project -->
     <div
-      class="mt-auto flex flex-wrap items-center justify-between gap-3 border-t border-neutral-100 pt-5"
+      class="mt-auto flex flex-col gap-3 border-t border-neutral-100 pt-5"
     >
-      <div class="flex items-center gap-2">
+      <div class="flex flex-wrap items-center gap-2">
         <a
           v-if="member?.github"
           :href="member.github"
@@ -189,24 +198,34 @@ const projectRoute = computed(() => (hasProjectId.value ? `/projects/${props.pro
         </a>
       </div>
 
-      <router-link
-        v-if="hasProjectId"
-        :to="projectRoute"
-        class="inline-flex items-center gap-1.5 rounded-button bg-primary-600 px-4 py-2 font-body text-sm font-medium text-white transition-colors hover:bg-primary-700"
-      >
-        <span>Lihat Project</span>
-        <span aria-hidden="true">&rarr;</span>
-      </router-link>
+      <div class="flex flex-wrap items-center gap-2">
+        <router-link
+          v-if="hasMemberId"
+          :to="profileRoute"
+          class="inline-flex flex-1 items-center justify-center gap-1.5 rounded-button border border-primary-600 px-3.5 py-2 font-body text-sm font-medium text-primary-600 transition-colors hover:bg-primary-50"
+        >
+          <span>Lihat Profil</span>
+        </router-link>
 
-      <button
-        v-else
-        type="button"
-        disabled
-        title="Project anggota belum tersedia"
-        class="inline-flex cursor-not-allowed items-center gap-1.5 rounded-button bg-neutral-100 px-4 py-2 font-body text-sm font-medium text-neutral-400"
-      >
-        Project Belum Tersedia
-      </button>
+        <router-link
+          v-if="hasProjectId"
+          :to="projectRoute"
+          class="inline-flex flex-1 items-center justify-center gap-1.5 rounded-button bg-primary-600 px-3.5 py-2 font-body text-sm font-medium text-white transition-colors hover:bg-primary-700 hover:text-white"
+        >
+          <span>Lihat Project</span>
+          <span aria-hidden="true">&rarr;</span>
+        </router-link>
+
+        <button
+          v-else
+          type="button"
+          disabled
+          title="Project anggota belum tersedia"
+          class="inline-flex flex-1 cursor-not-allowed items-center justify-center gap-1.5 rounded-button bg-neutral-100 px-3.5 py-2 font-body text-sm font-medium text-neutral-400"
+        >
+          Project Belum Tersedia
+        </button>
+      </div>
     </div>
   </article>
 </template>

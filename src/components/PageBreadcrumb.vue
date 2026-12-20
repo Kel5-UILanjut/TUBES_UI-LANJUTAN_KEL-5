@@ -2,10 +2,12 @@
 import { computed } from 'vue'
 import { useRoute } from 'vue-router'
 import { useFilterStore } from '@/stores/filter'
+import { useMembersStore } from '@/stores/members'
 import { useProjectsStore } from '@/stores/projects'
 
 const route = useRoute()
 const projectsStore = useProjectsStore()
+const membersStore = useMembersStore()
 const filterStore = useFilterStore()
 
 const activeCategory = computed(() => {
@@ -26,6 +28,19 @@ const currentProjectTitle = computed(() => {
   return id ? `Detail Project #${id}` : 'Detail Project'
 })
 
+const currentMemberName = computed(() => {
+  const id = String(route.params.id ?? '').trim()
+  const current = membersStore.currentItem
+  if (current && String(current.id) === id && current.name) {
+    return current.name
+  }
+  const cached = id ? membersStore.getById(id) : null
+  if (cached?.name) {
+    return cached.name
+  }
+  return id ? `Profil Anggota #${id}` : 'Profil Anggota'
+})
+
 const items = computed(() => {
   const name = route.name
 
@@ -37,6 +52,14 @@ const items = computed(() => {
     return [
       { label: 'Home', to: '/' },
       { label: 'About Team', to: null },
+    ]
+  }
+
+  if (name === 'MemberDetail') {
+    return [
+      { label: 'Home', to: '/' },
+      { label: 'About Team', to: '/about' },
+      { label: currentMemberName.value, to: null },
     ]
   }
 
@@ -70,6 +93,21 @@ const items = computed(() => {
     return [
       { label: 'Home', to: '/' },
       { label: 'Contact', to: null },
+    ]
+  }
+
+  if (name === 'MemberLogin') {
+    return [
+      { label: 'Home', to: '/' },
+      { label: 'Login Developer', to: null },
+    ]
+  }
+
+  if (name === 'DeveloperProfile') {
+    return [
+      { label: 'Home', to: '/' },
+      { label: 'About Team', to: '/about' },
+      { label: 'Edit Profil Developer', to: null },
     ]
   }
 

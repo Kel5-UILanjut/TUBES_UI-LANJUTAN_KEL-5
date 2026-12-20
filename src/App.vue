@@ -1,9 +1,11 @@
 <script setup>
 import { watch } from 'vue'
 import { useRoute } from 'vue-router'
+import { useAuthStore } from '@/stores/auth'
 import PageBreadcrumb from '@/components/PageBreadcrumb.vue'
 
 const route = useRoute()
+const authStore = useAuthStore()
 
 // Placeholder navigasi sementara hingga NavBar.vue & FooterBar.vue (W2-FAIZ-01) tersedia.
 const navLinks = [
@@ -51,6 +53,18 @@ watch(
             "
           >
             {{ link.name }}
+          </router-link>
+          <router-link
+            v-if="authStore.isAuthenticated"
+            to="/developer"
+            class="px-3 py-1.5 rounded-md transition"
+            :class="
+              isActiveRoute('/developer')
+                ? 'bg-amber-100 text-amber-900 font-semibold'
+                : 'bg-amber-50 text-amber-900 hover:bg-amber-100'
+            "
+          >
+            Edit Profil Saya
           </router-link>
         </nav>
       </div>

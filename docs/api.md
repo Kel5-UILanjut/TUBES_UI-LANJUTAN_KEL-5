@@ -62,6 +62,7 @@ Seluruh request HTTP di aplikasi wajib melalui [src/services/api.js](file:///c:/
 |---|---|---|---|---|
 | `GET` | `/members` | `membersService.getAll()` | Mengambil semua data anggota tim | `200 OK` |
 | `GET` | `/members/:id` | `membersService.getById(id)` | Mengambil detail 1 anggota berdasarkan `id` | `200 OK` |
+| `PUT` | `/members/:id` | `membersService.update(id, payload)` | Memperbarui profil anggota (`skills`, `bio`, `github`, `linkedin`) dari Developer Portal | `200 OK` |
 | `POST` | `/members` | `scripts/seed.js` | Menambahkan data anggota dari JSON repo | `201 Created` |
 | `DELETE` | `/members/:id` | `scripts/seed.js` | Menghapus data anggota saat reset seed | `200 OK` |
 | `GET` | `/projects` | `projectsService.getAll()` | Mengambil semua data project | `200 OK` |

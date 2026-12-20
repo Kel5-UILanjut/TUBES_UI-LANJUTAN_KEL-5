@@ -4,6 +4,7 @@ import { filterProjects } from '@/utils/filterProjects'
 import { useProjectsStore } from '@/stores/projects'
 import { useMembersStore } from '@/stores/members'
 import { useFilterStore } from '@/stores/filter'
+import { useAuthStore } from '@/stores/auth'
 import projectsService from '@/services/projectsService'
 import membersService from '@/services/membersService'
 import { DEFAULT_TIMEOUT_MS, normalizeApiError } from '@/services/api'
@@ -159,6 +160,43 @@ describe('Pinia stores (status data, error handling, dan filter)', () => {
     expect(store.items).toHaveLength(1)
   })
 
+  it('useMembersStore.fetchById memuat profil anggota dan menangani 404 sebagai empty state', async () => {
+    const store = useMembersStore()
+    vi.spyOn(membersService, 'getById').mockResolvedValueOnce({
+      id: '2',
+      name: 'Reynaldy',
+      role: 'Fullstack Developer',
+    })
+
+    const member = await store.fetchById('2')
+    expect(member?.name).toBe('Reynaldy')
+    expect(store.detailStatus).toBe('success')
+    expect(store.currentItem?.id).toBe('2')
+
+    // Pastikan kolom skills berbentuk string koma / JSON tetap ternormalisasi menjadi array
+    vi.spyOn(membersService, 'getById').mockResolvedValueOnce({
+      id: '3',
+      name: 'Faiz Ardhanu',
+      skills: 'COBIT 2019, IT Governance, SOP Development',
+    })
+    const memberWithStringSkills = await store.fetchById('3', { force: true })
+    expect(memberWithStringSkills?.skills).toEqual([
+      'COBIT 2019',
+      'IT Governance',
+      'SOP Development',
+    ])
+
+    const notFoundErr = Object.assign(new Error('Data tidak ditemukan.'), {
+      status: 404,
+      isNotFound: true,
+    })
+    vi.spyOn(membersService, 'getById').mockRejectedValueOnce(notFoundErr)
+    const missing = await store.fetchById('999')
+    expect(missing).toBeNull()
+    expect(store.detailStatus).toBe('empty')
+    expect(store.isDetailEmpty).toBe(true)
+  })
+
   it('useFilterStore menyimpan query & category serta mereset keduanya', () => {
     const filterStore = useFilterStore()
     expect(filterStore.isFiltered).toBe(false)
@@ -171,6 +209,98 @@ describe('Pinia stores (status data, error handling, dan filter)', () => {
     expect(filterStore.query).toBe('')
     expect(filterStore.category).toBe('all')
     expect(filterStore.isFiltered).toBe(false)
+  })
+})
+
+describe('Developer Auth & Profile Update (W4+)', () => {
+  beforeEach(() => {
+    setActivePinia(createPinia())
+    vi.restoreAllMocks()
+    if (typeof sessionStorage !== 'undefined') {
+      sessionStorage.clear()
+    }
+    if (typeof localStorage !== 'undefined') {
+      localStorage.clear()
+    }
+  })
+
+  it('useAuthStore.login memvalidasi email member & password serta mendukung rememberMe dan logout', async () => {
+    const authStore = useAuthStore()
+    vi.spyOn(membersService, 'getAll').mockResolvedValue([
+      { id: '2', name: 'Reynaldy', email: 'reynaldy@example.com', skills: ['Node.js'] },
+    ])
+
+    const creds = { 'reynaldy@example.com': 'secret-rey' }
+
+    // Password salah
+    const failed = await authStore.login('reynaldy@example.com', 'salah', {
+      credentialsMap: creds,
+    })
+    expect(failed).toBeNull()
+    expect(authStore.isAuthenticated).toBe(false)
+    expect(authStore.error).toContain('salah')
+
+    // Email tidak terdaftar
+    const unknown = await authStore.login('asing@example.com', 'secret-rey', {
+      credentialsMap: creds,
+    })
+    expect(unknown).toBeNull()
+    expect(authStore.error).toContain('tidak terdaftar')
+
+    // Login berhasil dengan rememberMe
+    const ok = await authStore.login('Reynaldy@example.com', 'secret-rey', {
+      credentialsMap: creds,
+      rememberMe: true,
+    })
+    expect(ok?.id).toBe('2')
+    expect(authStore.isAuthenticated).toBe(true)
+    expect(authStore.currentMemberId).toBe('2')
+    if (typeof localStorage !== 'undefined') {
+      expect(localStorage.getItem('dev_member_id')).toBe('2')
+    }
+
+    authStore.logout()
+    expect(authStore.isAuthenticated).toBe(false)
+    expect(authStore.currentMemberId).toBeNull()
+    if (typeof localStorage !== 'undefined') {
+      expect(localStorage.getItem('dev_member_id')).toBeNull()
+    }
+  })
+
+  it('useMembersStore.updateProfile memperbarui skills, bio, github, dan linkedin tanpa menghapus field lain', async () => {
+    const membersStore = useMembersStore()
+    membersStore.items = [
+      {
+        id: '2',
+        name: 'Reynaldy',
+        role: 'Fullstack Developer',
+        skema: 'Programming',
+        email: 'reynaldy@example.com',
+        avatar: '/images/members/rey.webp',
+        bio: 'Bio lama',
+        skills: ['Node.js'],
+        github: 'https://github.com/old',
+        linkedin: 'https://linkedin.com/in/old',
+      },
+    ]
+
+    const updateSpy = vi.spyOn(membersService, 'update').mockImplementation(async (_id, payload) => ({
+      ...payload,
+    }))
+
+    const updated = await membersStore.updateProfile('2', {
+      bio: 'Bio baru lengkap',
+      skills: ['Node.js', 'Vue 3', 'Express.js'],
+      github: 'https://github.com/reynaldy234',
+      linkedin: 'https://www.linkedin.com/in/reynaldyirsyad/',
+    })
+
+    expect(updateSpy).toHaveBeenCalledTimes(1)
+    expect(updated?.name).toBe('Reynaldy')
+    expect(updated?.bio).toBe('Bio baru lengkap')
+    expect(updated?.skills).toEqual(['Node.js', 'Vue 3', 'Express.js'])
+    expect(updated?.github).toBe('https://github.com/reynaldy234')
+    expect(membersStore.getById('2')?.skills).toEqual(['Node.js', 'Vue 3', 'Express.js'])
   })
 })
 

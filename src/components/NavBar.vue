@@ -1,8 +1,10 @@
 <script setup>
 import { onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { useRoute } from 'vue-router'
+import { useAuthStore } from '@/stores/auth'
 
 const route = useRoute()
+const authStore = useAuthStore()
 const isMenuOpen = ref(false)
 
 const navLinks = [
@@ -86,10 +88,17 @@ onBeforeUnmount(() => {
       </nav>
 
       <!-- CTA Desktop -->
-      <div class="hidden items-center md:flex">
+      <div class="hidden items-center gap-2 md:flex">
+        <router-link
+          v-if="authStore.isAuthenticated"
+          to="/developer"
+          class="inline-flex items-center rounded-button border border-secondary-400 bg-secondary-100 px-3.5 py-2 font-body text-sm font-semibold text-neutral-900 transition-colors hover:bg-secondary-200"
+        >
+          Edit Profil Saya
+        </router-link>
         <router-link
           to="/projects"
-          class="inline-flex items-center rounded-button bg-primary-600 px-4 py-2 font-body text-sm font-medium text-white transition-colors hover:bg-primary-700"
+          class="inline-flex items-center rounded-button bg-primary-600 px-4 py-2 font-body text-sm font-medium text-white transition-colors hover:bg-primary-700 hover:text-white"
         >
           Jelajahi Project
         </router-link>
@@ -153,8 +162,17 @@ onBeforeUnmount(() => {
         </router-link>
 
         <router-link
+          v-if="authStore.isAuthenticated"
+          to="/developer"
+          class="mt-1 inline-flex items-center justify-center rounded-button border border-secondary-400 bg-secondary-100 px-4 py-2.5 font-body text-sm font-semibold text-neutral-900 transition-colors hover:bg-secondary-200"
+          @click="closeMenu"
+        >
+          Edit Profil Saya
+        </router-link>
+
+        <router-link
           to="/projects"
-          class="mt-2 inline-flex items-center justify-center rounded-button bg-primary-600 px-4 py-2.5 font-body text-sm font-medium text-white transition-colors hover:bg-primary-700"
+          class="mt-2 inline-flex items-center justify-center rounded-button bg-primary-600 px-4 py-2.5 font-body text-sm font-medium text-white transition-colors hover:bg-primary-700 hover:text-white"
           @click="closeMenu"
         >
           Jelajahi Project
