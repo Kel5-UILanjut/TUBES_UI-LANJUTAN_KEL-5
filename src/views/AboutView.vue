@@ -54,7 +54,7 @@ onMounted(() => {
           </router-link>
           <router-link
             to="/contact"
-            class="inline-flex items-center justify-center rounded-button bg-primary-600 px-4 py-2 font-body text-sm font-medium text-white transition-colors hover:bg-primary-700"
+            class="inline-flex items-center justify-center rounded-button bg-primary-600 px-4 py-2 font-body text-sm font-medium text-white transition-colors hover:bg-primary-700 hover:text-white"
           >
             Hubungi Tim
           </router-link>

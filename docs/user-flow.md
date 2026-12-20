@@ -19,12 +19,15 @@ flowchart TD
 
     %% Navigasi Lanjutan dari Project Detail (FR-10)
     Detail -->|"Tombol Kembali ke Showcase"| Showcase
-    Detail -->|"Tautan Profil Anggota / Pembuat"| About["About Team (/about)\nKartu 5 anggota tim,\nperan, skills & tautan"]
+    Detail -->|"Tautan Profil Anggota / Pembuat"| MemberDetail["Profil Lengkap Anggota (/about/:id)\nBio lengkap, semua skills,\n& informasi kontak"]
     Detail -->|"Tautan Hubungi / Kolaborasi"| Contact["Contact (/contact)\nEmail, GitHub, LinkedIn\n& form kontak"]
 
-    %% Keterhubungan About -> Detail / Contact
-    About -->|"Klik Lihat Project Anggota"| Detail
+    %% Keterhubungan About <-> MemberDetail -> Detail / Contact
+    About["About Team (/about)\nKartu 5 anggota tim,\nperan, skills & tautan"] -->|"Klik Lihat Profil"| MemberDetail
+    About -->|"Klik Lihat Project"| Detail
     About -->|"Klik Hubungi Tim"| Contact
+    MemberDetail -->|"Tombol Kembali ke About Team"| About
+    MemberDetail -->|"Tombol Hubungi Tim"| Contact
 
     %% Navigasi Global Navbar & Footer
     subgraph GlobalNav ["Navigasi Global (Navbar & Footer — Tersedia di Semua Halaman)"]
@@ -61,7 +64,7 @@ flowchart TD
    - Menampilkan latar belakang, tujuan, fitur, teknologi, kontribusi anggota, tautan repository/demo, serta galeri screenshot (klik gambar untuk membuka modal preview; tutup dengan tombol close, klik overlay, atau tombol `Esc`).
    - Dari halaman ini tersedia 3 jalur lanjutan utama:
      - **Kembali ke Project Showcase (`/projects`)** (query pencarian & filter kategori sebelumnya tetap dipertahankan).
-     - **Ke Profil Anggota (`/about`)** untuk melihat biodata lengkap pembuat project.
+     - **Ke Profil Lengkap Anggota (`/about/:id`)** untuk melihat biodata dan keahlian lengkap pembuat project.
      - **Ke Halaman Contact (`/contact`)** untuk mengirim pesan atau kolaborasi.
 
 ### B. Jalur Navigasi Global (`NavBar` & `FooterBar`)
@@ -72,8 +75,10 @@ flowchart TD
   - `Contact` (`/contact`)
 - **FooterBar** tampil di bagian bawah seluruh halaman dan menyediakan tautan navigasi cepat serta informasi kontak tim.
 
-### C. Alur Halaman Pendukung & Penanganan State
-- **About Team (`/about`)**: Menampilkan 5 kartu anggota (`ProfileCard`) dari API. Setiap kartu memuat avatar, nama, peran, skema, skills, tautan GitHub/LinkedIn, dan tombol menuju project anggota terkait (`/projects/:id`).
+### C. Alur Halaman Pendukung, Developer Portal & Penanganan State
+- **About Team (`/about`)**: Menampilkan 5 kartu anggota (`ProfileCard`) dari API. Setiap kartu memuat avatar, nama, peran, skema, skills, tautan GitHub/LinkedIn, tombol **Lihat Profil** menuju tampilan penuh profil anggota (`/about/:id`), dan tombol **Lihat Project** menuju project anggota terkait (`/projects/:id`).
+- **Profil Lengkap Anggota (`/about/:id`)**: Menampilkan tampilan penuh profil anggota yang dipilih dari API `members` (avatar, nama, peran, skema, biodata lengkap tanpa terpotong, seluruh daftar keahlian dari kolom `skills`, serta tautan GitHub/LinkedIn/Email), lengkap dengan tombol kembali ke **About Team (`/about`)** atau **Contact (`/contact`)**.
+- **Developer Portal (`/loginmembers` $\rightarrow$ `/developer`, Khusus Anggota)**: Halaman login tersembunyi (tidak ditampilkan di Navbar/Footer publik) menggunakan email dan password masing-masing anggota (`VITE_MEMBER_CREDENTIALS`). Setelah login, anggota diarahkan ke `/developer` untuk melakukan CRUD pada daftar `skills` (tambah, edit inline, hapus), mengubah `bio` (Tentang), serta memperbarui tautan `github` dan `linkedin` miliknya sendiri via `PUT /members/:id`.
 - **Contact (`/contact`)**: Menampilkan tautan kontak langsung (email, GitHub, LinkedIn) dan formulir pesan dengan validasi inline (nama wajib, email valid, pesan minimal 10 karakter) serta umpan balik sukses/error saat pengiriman.
-- **State Data (`loading` / `error` / `empty`)**: Setiap halaman yang mengambil data dari API (`Home`, `About Team`, `Project Showcase`, `Project Detail`) menampilkan indikator `loading`, pesan error dengan tombol **Coba Lagi**, atau pesan `empty` jika data tidak ditemukan.
+- **State Data (`loading` / `error` / `empty`)**: Setiap halaman yang mengambil data dari API (`Home`, `About Team`, `Profil Lengkap Anggota`, `Project Showcase`, `Project Detail`) menampilkan indikator `loading`, pesan error dengan tombol **Coba Lagi**, atau pesan `empty` jika data tidak ditemukan.
 - **Route 404 (`/:pathMatch(.*)*`)**: Jika URL tidak dikenali, pengguna diarahkan ke halaman `NotFoundView` dengan tombol kembali ke Home.

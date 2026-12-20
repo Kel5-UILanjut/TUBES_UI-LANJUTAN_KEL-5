@@ -1,10 +1,14 @@
 import { createRouter, createWebHistory } from 'vue-router'
 import HomeView from '@/views/HomeView.vue'
 import AboutView from '@/views/AboutView.vue'
+import MemberDetailView from '@/views/MemberDetailView.vue'
+import MemberLoginView from '@/views/MemberLoginView.vue'
+import DeveloperProfileView from '@/views/DeveloperProfileView.vue'
 import ProjectsView from '@/views/ProjectsView.vue'
 import ProjectDetailView from '@/views/ProjectDetailView.vue'
 import ContactView from '@/views/ContactView.vue'
 import NotFoundView from '@/views/NotFoundView.vue'
+import { useAuthStore } from '@/stores/auth'
 
 const routes = [
   {
@@ -18,6 +22,13 @@ const routes = [
     name: 'About',
     component: AboutView,
     meta: { title: 'About Team - Team Portfolio' }
+  },
+  {
+    path: '/about/:id',
+    name: 'MemberDetail',
+    component: MemberDetailView,
+    props: true,
+    meta: { title: 'Profil Anggota - Team Portfolio' }
   },
   {
     path: '/projects',
@@ -37,6 +48,18 @@ const routes = [
     name: 'Contact',
     component: ContactView,
     meta: { title: 'Contact - Team Portfolio' }
+  },
+  {
+    path: '/loginmembers',
+    name: 'MemberLogin',
+    component: MemberLoginView,
+    meta: { title: 'Login Developer - Team Portfolio', guestOnly: true }
+  },
+  {
+    path: '/developer',
+    name: 'DeveloperProfile',
+    component: DeveloperProfileView,
+    meta: { title: 'Edit Profil Developer - Team Portfolio', requiresMemberAuth: true }
   },
   {
     path: '/:pathMatch(.*)*',
@@ -62,6 +85,17 @@ router.beforeEach((to, from, next) => {
   if (to.meta.title) {
     document.title = to.meta.title
   }
+
+  const authStore = useAuthStore()
+  if (to.meta.requiresMemberAuth && !authStore.isAuthenticated) {
+    next({ name: 'MemberLogin', query: { redirect: to.fullPath } })
+    return
+  }
+  if (to.meta.guestOnly && authStore.isAuthenticated) {
+    next({ name: 'DeveloperProfile' })
+    return
+  }
+
   next()
 })
 

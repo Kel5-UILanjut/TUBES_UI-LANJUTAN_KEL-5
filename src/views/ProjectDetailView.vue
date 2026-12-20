@@ -316,7 +316,7 @@ watch(projectId, (newId, oldId) => {
 
               <div class="flex flex-wrap gap-2 border-t border-neutral-100 pt-4">
                 <router-link
-                  to="/about"
+                  :to="creator.id ? `/about/${creator.id}` : '/about'"
                   class="inline-flex flex-1 items-center justify-center rounded-button bg-primary-600 px-3 py-2 font-body text-xs font-semibold text-white transition-colors hover:bg-primary-700 hover:text-white"
                 >
                   Lihat Profil Anggota
