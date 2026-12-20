@@ -2,7 +2,7 @@
    Google Fonts – Plus Jakarta Sans (heading) & Inter (body)
    Muat weight yang dipakai agar tidak bloat
    ───────────────────────────────────────────────────────────────────────── */
-@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Anton&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap');
 
 /* ─────────────────────────────────────────────────────────────────────────
    Tailwind directives
@@ -158,5 +158,910 @@
   .divider {
     border: none;
     border-top: 1px solid theme('colors.neutral.200');
+  }
+}
+
+/* Persona 5 Front Page Styles */
+.font-persona,
+.persona-display {
+  font-family: 'Anton', 'Plus Jakarta Sans', Impact, sans-serif;
+  letter-spacing: 0.02em;
+  line-height: 0.94;
+}
+
+.persona-stroke {
+  color: transparent;
+  -webkit-text-stroke: 2px #ffffff;
+}
+
+.persona-hero-bg {
+  background: radial-gradient(circle at 65% 50%, #1c190d 0%, #0a0a0a 62%);
+}
+
+.persona-corner-slash {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 28%;
+  min-width: 170px;
+  max-width: 340px;
+  height: 100%;
+  background: #c8101c;
+  clip-path: polygon(0 0, 100% 0, 32% 52%, 82% 100%, 0 100%);
+  opacity: 0.9;
+}
+
+@media (max-width: 768px) {
+  .persona-corner-slash {
+    width: 45%;
+    height: 45%;
+    clip-path: polygon(0 0, 100% 0, 22% 100%, 0 100%);
+    opacity: 0.55;
+  }
+}
+
+.persona-sunburst {
+  background-image: repeating-conic-gradient(
+    from -12deg at 64% 58%,
+    rgba(255, 220, 120, 0.045) 0deg 4deg,
+    transparent 4deg 11deg
+  );
+}
+
+.persona-sunburst-spin {
+  animation: personaSpin 60s linear infinite;
+}
+
+.persona-dots {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.07) 1px, transparent 1px);
+  background-size: 6px 6px;
+}
+
+/* Borderless Over-Extending Typographic Persona Menu */
+.persona-typo-item {
+  transition:
+    transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.24s ease;
+  will-change: transform;
+}
+
+.persona-typo-word {
+  color: #ffffff;
+  text-shadow: 4px 4px 0 #000000;
+  transition:
+    transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    color 0.18s ease,
+    text-shadow 0.24s ease;
+}
+
+.persona-slash-overextend {
+  position: absolute;
+  inset: -4px -38px;
+  background: linear-gradient(108deg, #ff1744 0%, #e60012 72%, #b0000e 100%);
+  clip-path: polygon(4% 16%, 98% 0%, 100% 42%, 94% 92%, 0% 100%, 2% 52%);
+  transform: scaleX(0) skewX(-10deg);
+  transform-origin: left center;
+  transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+  z-index: 1;
+  pointer-events: none;
+}
+
+.persona-typo-sub {
+  position: absolute;
+  right: -14px;
+  bottom: -6px;
+  background: #0a0a0a;
+  color: #ffffff;
+  padding: 2px 10px;
+  font-family: theme('fontFamily.heading');
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  border: 1px solid #ffffff;
+  transform: skewX(-10deg) scale(0.75);
+  opacity: 0;
+  transition:
+    opacity 0.2s ease,
+    transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+/* Dim sibling menu words when hovering one */
+.persona-menu-group:hover .persona-typo-item:not(:hover) {
+  opacity: 0.38;
+  transform: scale(0.95);
+}
+
+/* Over-extending dramatic hover */
+.persona-typo-item:hover {
+  z-index: 30;
+  transform: translateX(-14px) scale(1.12) rotate(-2deg) !important;
+}
+
+.persona-typo-item:hover .persona-slash-overextend {
+  transform: scaleX(1.06) skewX(-10deg);
+}
+
+.persona-typo-item:hover .persona-typo-word {
+  color: #0a0a0a;
+  text-shadow: 2px 2px 0 rgba(255, 255, 255, 0.85);
+  transform: skewX(-4deg);
+}
+
+.persona-typo-item:hover .persona-typo-sub {
+  opacity: 1;
+  transform: skewX(-10deg) scale(1);
+}
+
+/* Staggered Entrance Animations */
+.persona-enter-left {
+  animation: personaSlideInLeft 0.65s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.persona-enter-right {
+  animation: personaSlideInRight 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Seamless Page / Route Transitions */
+.persona-page-enter-active,
+.persona-page-leave-active {
+  transition:
+    opacity 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.persona-page-enter-from {
+  opacity: 0;
+  transform: translateY(10px) scale(0.99);
+}
+
+.persona-page-leave-to {
+  opacity: 0;
+  transform: translateY(-8px) scale(0.995);
+}
+
+@keyframes personaSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes personaSlideInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-28px) skewX(-3deg);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0) skewX(0);
+  }
+}
+
+@keyframes personaSlideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(34px) rotate(2deg);
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .persona-sunburst-spin,
+  .persona-enter-left,
+  .persona-enter-right {
+    animation: none !important;
+  }
+  .persona-typo-item,
+  .persona-typo-word,
+  .persona-slash-overextend,
+  .persona-typo-sub,
+  .persona-page-enter-active,
+  .persona-page-leave-active {
+    transition: none !important;
+  }
+}
+/* Persona Party Stage (Seamless Background & Portrait Fade) */
+.persona-party-stage {
+  background: radial-gradient(circle at 75% 40%, #24070a 0%, #0a0a0a 58%, #050505 100%);
+}
+
+.persona-party-shards {
+  background-image:
+    linear-gradient(125deg, rgba(230, 0, 18, 0.14) 0%, transparent 32%),
+    linear-gradient(-35deg, rgba(255, 255, 255, 0.03) 0%, transparent 45%),
+    repeating-linear-gradient(
+      -25deg,
+      rgba(255, 255, 255, 0.015) 0px,
+      rgba(255, 255, 255, 0.015) 2px,
+      transparent 2px,
+      transparent 28px
+    );
+}
+
+.persona-portrait-fade {
+  -webkit-mask-image: radial-gradient(ellipse 68% 76% at 52% 44%, #000000 40%, rgba(0, 0, 0, 0.55) 66%, transparent 94%);
+  mask-image: radial-gradient(ellipse 68% 76% at 52% 44%, #000000 40%, rgba(0, 0, 0, 0.55) 66%, transparent 94%);
+}
+
+/* Highlighted Top-Right Portrait Card (Jitter Orbit: Circular Arc Fan Style) */
+.orbit-arc-stage {
+  --orbit-radius: 660px;
+  --orbit-pivot-y: 895px;
+}
+
+.orbit-arc-pivot {
+  position: absolute;
+  left: 50%;
+  top: var(--orbit-pivot-y);
+  width: 0;
+  height: 0;
+}
+
+.orbit-arc-card {
+  position: absolute;
+  left: 0;
+  top: 0;
+  transform: translate(-50%, -50%)
+    rotate(var(--orbit-angle, 0deg))
+    translateY(calc(var(--orbit-radius) * -1))
+    scale(var(--orbit-scale, 1));
+  transition:
+    transform 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.6s ease,
+    filter 0.6s ease,
+    border-color 0.3s ease,
+    box-shadow 0.4s ease;
+  will-change: transform, opacity, filter;
+  box-shadow: 0 22px 48px -10px rgba(0, 0, 0, 0.92);
+}
+
+.orbit-arc-card.is-wrapping {
+  transition: none !important;
+}
+
+.orbit-arc-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    130deg,
+    rgba(255, 255, 255, 0.18) 0%,
+    rgba(255, 255, 255, 0.04) 30%,
+    transparent 56%
+  );
+  pointer-events: none;
+  z-index: 15;
+}
+
+.orbit-arc-card.is-center {
+  border-color: #ffffff;
+  box-shadow:
+    0 34px 72px -10px rgba(0, 0, 0, 0.95),
+    0 0 46px rgba(230, 0, 18, 0.32);
+}
+
+.orbit-arc-card.is-center:hover {
+  transform: translate(-50%, -50%)
+    rotate(var(--orbit-angle, 0deg))
+    translateY(calc(var(--orbit-radius) * -1 - 10px))
+    scale(1.04);
+  border-color: #e60012;
+  box-shadow:
+    0 40px 80px -10px rgba(230, 0, 18, 0.48),
+    8px 8px 0 #e60012;
+}
+
+.orbit-arc-card:not(.is-center):hover {
+  filter: brightness(0.95) blur(0.4px) !important;
+  border-color: rgba(255, 255, 255, 0.75);
+}
+
+@media (min-width: 1600px) {
+  .orbit-arc-stage {
+    --orbit-radius: 820px;
+    --orbit-pivot-y: 1110px;
+  }
+
+  .persona-typo-sub {
+    font-size: 12px;
+    padding: 3px 13px;
+    right: -18px;
+    bottom: -8px;
+  }
+}
+
+@media (max-width: 1023px) {
+  .orbit-arc-stage {
+    --orbit-radius: 510px;
+    --orbit-pivot-y: 710px;
+  }
+}
+
+@media (max-width: 639px) {
+  .orbit-arc-stage {
+    --orbit-radius: 340px;
+    --orbit-pivot-y: 485px;
+  }
+}
+
+@keyframes zeroGravityFloat {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(0deg) scale(1);
+  }
+  25% {
+    transform: translate3d(var(--zg-drift-x), calc(var(--zg-lift-y) * 0.65), 0)
+      rotate(calc(var(--zg-drift-rot) * 0.6)) scale(1.025);
+  }
+  50% {
+    transform: translate3d(calc(var(--zg-drift-x) * -0.5), var(--zg-lift-y), 0)
+      rotate(var(--zg-drift-rot)) scale(1.04);
+  }
+  75% {
+    transform: translate3d(calc(var(--zg-drift-x) * -1), calc(var(--zg-lift-y) * 0.4), 0)
+      rotate(calc(var(--zg-drift-rot) * -0.5)) scale(1.015);
+  }
+}
+
+@media (max-width: 1023px) {
+  .zero-gravity-slot {
+    --zg-base-y: 0px !important;
+  }
+}
+
+/* Blend-Modes Collage Shuffle Transition */
+.persona-collage-shuffle-enter-active {
+  animation: personaShuffleIn 0.55s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.persona-collage-shuffle-leave-active {
+  animation: personaShuffleOut 0.22s ease-in both;
+}
+
+.persona-shuffle-slice-a {
+  animation: personaSliceA 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.persona-shuffle-slice-b {
+  animation: personaSliceB 0.65s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes personaShuffleIn {
+  0% {
+    opacity: 0;
+    transform: translateX(36px) scale(0.92) rotate(3deg);
+    filter: contrast(1.4) saturate(1.5);
+  }
+  55% {
+    opacity: 1;
+    transform: translateX(-6px) scale(1.02) rotate(-1deg);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0) scale(1) rotate(0deg);
+    filter: contrast(1) saturate(1);
+  }
+}
+
+@keyframes personaShuffleOut {
+  from {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: translateX(-28px) scale(0.95) rotate(-2deg);
+  }
+}
+
+@keyframes personaSliceA {
+  0% {
+    opacity: 0.9;
+    transform: translate(-38px, -22px) rotate(-8deg) scale(1.1);
+  }
+  60% {
+    opacity: 0.55;
+    transform: translate(12px, 8px) rotate(2deg) scale(1.03);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(0, 0) rotate(0deg) scale(1);
+  }
+}
+
+@keyframes personaSliceB {
+  0% {
+    opacity: 0.85;
+    transform: translate(42px, 24px) rotate(7deg) scale(1.08);
+  }
+  60% {
+    opacity: 0.45;
+    transform: translate(-10px, -6px) rotate(-2deg) scale(1.02);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(0, 0) rotate(0deg) scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .persona-collage-shuffle-enter-active,
+  .persona-collage-shuffle-leave-active,
+  .persona-shuffle-slice-a,
+  .persona-shuffle-slice-b,
+  .vinyl-disc-spin,
+  .hero-rainy-city-motion,
+  .p5-weather-cloud,
+  .p5-weather-sun,
+  .p5-weather-moon,
+  .p5-weather-rain-drop,
+  .p5-weather-bolt,
+  .p5-weather-star,
+  .p5-glitch-arrow,
+  .p5-glitch-arrow-layer-a,
+  .p5-glitch-arrow-layer-b,
+  .p5-glitch-arrow-sparks,
+  .p5-glitch-arrow-main,
+  .p5-cursor-main,
+  .p5-cursor-glitch-a,
+  .p5-cursor-glitch-b,
+  .p5-cursor-sparks,
+  .p5-swipe-layer-red,
+  .p5-swipe-layer-black {
+    animation: none !important;
+  }
+}
+
+/* Persona 5 Animated Weather HUD */
+.p5-weather-cloud {
+  animation: p5CloudBob 3.4s ease-in-out infinite;
+  transform-origin: center;
+}
+
+.p5-weather-sun {
+  animation: p5SunSpin 14s linear infinite;
+  transform-origin: center;
+}
+
+.p5-weather-moon {
+  animation: p5MoonSway 4.2s ease-in-out infinite;
+  transform-origin: center;
+}
+
+.p5-weather-rain-drop {
+  animation: p5RainDrop 0.95s linear infinite;
+}
+
+.p5-weather-rain-drop-delay-1 {
+  animation-delay: 0.25s;
+}
+
+.p5-weather-rain-drop-delay-2 {
+  animation-delay: 0.55s;
+}
+
+.p5-weather-bolt {
+  animation: p5BoltFlash 2.2s ease-in-out infinite;
+  transform-origin: center;
+}
+
+.p5-weather-star {
+  animation: p5StarPulse 2.4s ease-in-out infinite;
+  transform-origin: center;
+}
+
+@keyframes p5CloudBob {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(1.5px, -2px, 0);
+  }
+}
+
+@keyframes p5SunSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes p5MoonSway {
+  0%,
+  100% {
+    transform: rotate(-6deg) scale(1);
+  }
+  50% {
+    transform: rotate(6deg) scale(1.05);
+  }
+}
+
+@keyframes p5RainDrop {
+  0% {
+    opacity: 0;
+    transform: translate3d(1px, -3px, 0);
+  }
+  30% {
+    opacity: 1;
+  }
+  85% {
+    opacity: 0.9;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(-2px, 5px, 0);
+  }
+}
+
+@keyframes p5BoltFlash {
+  0%,
+  45%,
+  65%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50%,
+  60% {
+    opacity: 0.25;
+    transform: scale(0.92);
+  }
+  55% {
+    opacity: 1;
+    transform: scale(1.12);
+  }
+}
+
+@keyframes p5StarPulse {
+  0%,
+  100% {
+    opacity: 0.35;
+    transform: scale(0.8);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.15);
+  }
+}
+
+/* Animated Black & White Rainy City Hero Backdrop */
+.hero-rainy-city-motion {
+  animation: heroRainyCityDrift 28s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+@keyframes heroRainyCityDrift {
+  0% {
+    transform: scale(1.03) translate3d(0%, 0%, 0);
+  }
+  100% {
+    transform: scale(1.09) translate3d(-1.5%, -1%, 0);
+  }
+}
+
+/* Vinyl Media Player Animations */
+.vinyl-disc-spin {
+  animation: vinylSpin 3.6s linear infinite;
+  animation-play-state: paused;
+  will-change: transform;
+}
+
+.vinyl-disc-spin.is-playing {
+  animation-play-state: running;
+}
+
+.vinyl-grooves {
+  background:
+    radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.08) 0 1px, transparent 1px),
+    repeating-radial-gradient(
+      circle at 50% 50%,
+      #141414 0px,
+      #141414 2px,
+      #222222 2.5px,
+      #111111 4px
+    );
+}
+
+.vinyl-sheen {
+  background: conic-gradient(
+    from 35deg,
+    transparent 0deg 55deg,
+    rgba(255, 255, 255, 0.16) 72deg 88deg,
+    transparent 105deg 235deg,
+    rgba(255, 255, 255, 0.12) 252deg 268deg,
+    transparent 285deg 360deg
+  );
+}
+
+@keyframes vinylSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Persona 5 x Spider-Verse Cartoonish Jagged Red Glitch Arrow */
+.p5-glitch-arrow {
+  animation: p5ArrowFloat 1.6s steps(4, end) infinite;
+  will-change: transform;
+}
+
+.p5-glitch-arrow-main {
+  animation: svArrowJitter 1.8s steps(1, end) infinite;
+  will-change: transform, filter;
+}
+
+.p5-glitch-arrow-layer-a {
+  animation: svGlitchGhostA 1.8s steps(1, end) infinite;
+  will-change: transform, opacity, clip-path;
+}
+
+.p5-glitch-arrow-layer-b {
+  animation: svGlitchGhostB 1.8s steps(1, end) infinite;
+  will-change: transform, opacity, clip-path;
+}
+
+.p5-glitch-arrow-sparks {
+  animation: svSparksPop 1.8s steps(1, end) infinite;
+  will-change: transform, opacity;
+}
+
+@keyframes p5ArrowFloat {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(6px);
+  }
+}
+
+@keyframes svArrowJitter {
+  0%,
+  64%,
+  100% {
+    transform: translate(0, 0) rotate(0deg) scale(1);
+    filter: drop-shadow(0 5px 12px rgba(230, 0, 18, 0.55));
+  }
+  66% {
+    transform: translate(-3px, 1px) rotate(-5deg) scale(1.06, 0.94);
+    filter: drop-shadow(4px 0 0 #ff2e4c) drop-shadow(-3px 0 0 #ffffff);
+  }
+  70% {
+    transform: translate(4px, -2px) rotate(4deg) scale(0.95, 1.07);
+    filter: drop-shadow(-4px 2px 0 #8a000d);
+  }
+  74% {
+    transform: translate(-1px, 2px) rotate(-2deg) scale(1.02);
+  }
+  78% {
+    transform: translate(0, 0) rotate(0deg) scale(1);
+  }
+  88% {
+    transform: translate(3px, 0) rotate(6deg) scale(1.08, 0.93);
+    filter: drop-shadow(-5px -1px 0 #ff4d63);
+  }
+  92% {
+    transform: translate(-2px, 1px) rotate(-3deg) scale(0.97, 1.04);
+  }
+  96% {
+    transform: translate(0, 0) rotate(0deg) scale(1);
+  }
+}
+
+@keyframes svGlitchGhostA {
+  0%,
+  63%,
+  79%,
+  87%,
+  97%,
+  100% {
+    opacity: 0;
+    transform: translate(0, 0) rotate(0deg);
+  }
+  65% {
+    opacity: 0.95;
+    transform: translate(-9px, -3px) rotate(-7deg) scale(1.05);
+    clip-path: inset(0 0 42% 0);
+  }
+  69% {
+    opacity: 0.9;
+    transform: translate(8px, 3px) rotate(6deg) scale(0.96);
+    clip-path: inset(38% 0 10% 0);
+  }
+  73% {
+    opacity: 0.85;
+    transform: translate(-6px, 2px) skewX(-14deg);
+    clip-path: inset(15% 0 50% 0);
+  }
+  89% {
+    opacity: 0.95;
+    transform: translate(9px, -2px) rotate(8deg) skewX(12deg);
+    clip-path: inset(25% 0 22% 0);
+  }
+  93% {
+    opacity: 0.75;
+    transform: translate(-5px, 3px) rotate(-4deg);
+    clip-path: inset(54% 0 0 0);
+  }
+}
+
+@keyframes svGlitchGhostB {
+  0%,
+  64%,
+  78%,
+  88%,
+  96%,
+  100% {
+    opacity: 0;
+    transform: translate(0, 0) rotate(0deg);
+  }
+  66% {
+    opacity: 0.9;
+    transform: translate(9px, 2px) rotate(5deg) skewX(12deg);
+    clip-path: inset(46% 0 4% 0);
+  }
+  71% {
+    opacity: 0.9;
+    transform: translate(-8px, -2px) rotate(-6deg);
+    clip-path: inset(8% 0 48% 0);
+  }
+  75% {
+    opacity: 0.8;
+    transform: translate(5px, -3px) scale(1.08);
+    clip-path: inset(60% 0 6% 0);
+  }
+  90% {
+    opacity: 0.9;
+    transform: translate(-8px, 2px) rotate(-7deg) skewX(-12deg);
+    clip-path: inset(12% 0 38% 0);
+  }
+}
+
+/* Custom Jagged Red Glitch Cursor */
+@media (hover: hover) and (pointer: fine) {
+  html.has-custom-cursor,
+  html.has-custom-cursor * {
+    cursor: none !important;
+  }
+}
+
+.p5-custom-cursor {
+  will-change: transform;
+}
+
+.p5-cursor-inner {
+  transition: transform 0.12s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.p5-custom-cursor.is-hovering .p5-cursor-inner {
+  transform: scale(1.18) rotate(-4deg);
+}
+
+.p5-custom-cursor.is-pressed .p5-cursor-inner {
+  transform: scale(0.86) rotate(4deg);
+}
+
+.p5-cursor-main {
+  animation: svCursorJitter 2.4s steps(1, end) infinite;
+  filter: drop-shadow(0 3px 8px rgba(230, 0, 18, 0.45));
+}
+
+.p5-cursor-glitch-a {
+  animation: svGlitchGhostA 2.4s steps(1, end) infinite;
+}
+
+.p5-cursor-glitch-b {
+  animation: svGlitchGhostB 2.4s steps(1, end) infinite;
+}
+
+.p5-cursor-sparks {
+  animation: svSparksPop 2.4s steps(1, end) infinite;
+}
+
+.p5-custom-cursor.is-hovering .p5-cursor-main,
+.p5-custom-cursor.is-hovering .p5-cursor-glitch-a,
+.p5-custom-cursor.is-hovering .p5-cursor-glitch-b,
+.p5-custom-cursor.is-hovering .p5-cursor-sparks {
+  animation-duration: 1.25s;
+}
+
+@keyframes svCursorJitter {
+  0%,
+  72%,
+  100% {
+    transform: translate(0, 0);
+  }
+  74% {
+    transform: translate(-2px, 1px) skewX(-6deg);
+  }
+  78% {
+    transform: translate(2px, -1px) skewX(5deg);
+  }
+  82% {
+    transform: translate(0, 0);
+  }
+  91% {
+    transform: translate(-1.5px, 1px);
+  }
+  94% {
+    transform: translate(0, 0);
+  }
+}
+
+@keyframes svSparksPop {
+  0%,
+  64%,
+  78%,
+  87%,
+  96%,
+  100% {
+    opacity: 0;
+    transform: scale(0.85) rotate(0deg);
+  }
+  66% {
+    opacity: 1;
+    transform: scale(1.08) rotate(-4deg);
+  }
+  71% {
+    opacity: 0.95;
+    transform: scale(1.15) rotate(6deg);
+  }
+  89% {
+    opacity: 1;
+    transform: scale(1.12) rotate(-6deg);
+  }
+}
+
+/* Persona 5 Vertical 2-Layer Asymmetric Swipe Transition (Merah & Hitam) */
+.p5-swipe-layer-red {
+  top: -18vh;
+  height: 136vh;
+  animation: p5VerticalSwipeRed 820ms cubic-bezier(0.65, 0, 0.35, 1) forwards;
+  will-change: transform;
+}
+
+.p5-swipe-layer-black {
+  top: -18vh;
+  height: 136vh;
+  animation: p5VerticalSwipeBlack 820ms cubic-bezier(0.65, 0, 0.35, 1) forwards;
+  will-change: transform;
+}
+
+@keyframes p5VerticalSwipeRed {
+  0% {
+    transform: translate3d(0, -104%, 0);
+  }
+  38%,
+  52% {
+    transform: translate3d(0, 0%, 0);
+  }
+  100% {
+    transform: translate3d(0, 104%, 0);
+  }
+}
+
+@keyframes p5VerticalSwipeBlack {
+  0%,
+  9% {
+    transform: translate3d(0, -104%, 0);
+  }
+  44%,
+  58% {
+    transform: translate3d(0, 0%, 0);
+  }
+  100% {
+    transform: translate3d(0, 104%, 0);
   }
 }
