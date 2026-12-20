@@ -2,7 +2,7 @@
    Google Fonts – Plus Jakarta Sans (heading) & Inter (body)
    Muat weight yang dipakai agar tidak bloat
    ───────────────────────────────────────────────────────────────────────── */
-@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Anton&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap');
 
 /* ─────────────────────────────────────────────────────────────────────────
    Tailwind directives
@@ -158,5 +158,365 @@
   .divider {
     border: none;
     border-top: 1px solid theme('colors.neutral.200');
+  }
+}
+
+/* Persona 5 Front Page Styles */
+.font-persona,
+.persona-display {
+  font-family: 'Anton', 'Plus Jakarta Sans', Impact, sans-serif;
+  letter-spacing: 0.02em;
+  line-height: 0.94;
+}
+
+.persona-stroke {
+  color: transparent;
+  -webkit-text-stroke: 2px #ffffff;
+}
+
+.persona-hero-bg {
+  background: radial-gradient(circle at 65% 50%, #1c190d 0%, #0a0a0a 62%);
+}
+
+.persona-corner-slash {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 28%;
+  min-width: 170px;
+  max-width: 340px;
+  height: 100%;
+  background: #c8101c;
+  clip-path: polygon(0 0, 100% 0, 32% 52%, 82% 100%, 0 100%);
+  opacity: 0.9;
+}
+
+@media (max-width: 768px) {
+  .persona-corner-slash {
+    width: 45%;
+    height: 45%;
+    clip-path: polygon(0 0, 100% 0, 22% 100%, 0 100%);
+    opacity: 0.55;
+  }
+}
+
+.persona-sunburst {
+  background-image: repeating-conic-gradient(
+    from -12deg at 64% 58%,
+    rgba(255, 220, 120, 0.045) 0deg 4deg,
+    transparent 4deg 11deg
+  );
+}
+
+.persona-sunburst-spin {
+  animation: personaSpin 60s linear infinite;
+}
+
+.persona-dots {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.07) 1px, transparent 1px);
+  background-size: 6px 6px;
+}
+
+/* Borderless Over-Extending Typographic Persona Menu */
+.persona-typo-item {
+  transition:
+    transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.24s ease;
+  will-change: transform;
+}
+
+.persona-typo-word {
+  color: #ffffff;
+  text-shadow: 4px 4px 0 #000000;
+  transition:
+    transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    color 0.18s ease,
+    text-shadow 0.24s ease;
+}
+
+.persona-slash-overextend {
+  position: absolute;
+  inset: -4px -38px;
+  background: linear-gradient(108deg, #ff1744 0%, #e60012 72%, #b0000e 100%);
+  clip-path: polygon(4% 16%, 98% 0%, 100% 42%, 94% 92%, 0% 100%, 2% 52%);
+  transform: scaleX(0) skewX(-10deg);
+  transform-origin: left center;
+  transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+  z-index: 1;
+  pointer-events: none;
+}
+
+.persona-typo-sub {
+  position: absolute;
+  right: -14px;
+  bottom: -6px;
+  background: #0a0a0a;
+  color: #ffffff;
+  padding: 2px 10px;
+  font-family: theme('fontFamily.heading');
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  border: 1px solid #ffffff;
+  transform: skewX(-10deg) scale(0.75);
+  opacity: 0;
+  transition:
+    opacity 0.2s ease,
+    transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+/* Dim sibling menu words when hovering one */
+.persona-menu-group:hover .persona-typo-item:not(:hover) {
+  opacity: 0.38;
+  transform: scale(0.95);
+}
+
+/* Over-extending dramatic hover */
+.persona-typo-item:hover {
+  z-index: 30;
+  transform: translateX(-14px) scale(1.12) rotate(-2deg) !important;
+}
+
+.persona-typo-item:hover .persona-slash-overextend {
+  transform: scaleX(1.06) skewX(-10deg);
+}
+
+.persona-typo-item:hover .persona-typo-word {
+  color: #0a0a0a;
+  text-shadow: 2px 2px 0 rgba(255, 255, 255, 0.85);
+  transform: skewX(-4deg);
+}
+
+.persona-typo-item:hover .persona-typo-sub {
+  opacity: 1;
+  transform: skewX(-10deg) scale(1);
+}
+
+/* Staggered Entrance Animations */
+.persona-enter-left {
+  animation: personaSlideInLeft 0.65s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.persona-enter-right {
+  animation: personaSlideInRight 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Seamless Page / Route Transitions */
+.persona-page-enter-active,
+.persona-page-leave-active {
+  transition:
+    opacity 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.persona-page-enter-from {
+  opacity: 0;
+  transform: translateY(10px) scale(0.99);
+}
+
+.persona-page-leave-to {
+  opacity: 0;
+  transform: translateY(-8px) scale(0.995);
+}
+
+@keyframes personaSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes personaSlideInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-28px) skewX(-3deg);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0) skewX(0);
+  }
+}
+
+@keyframes personaSlideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(34px) rotate(2deg);
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .persona-sunburst-spin,
+  .persona-enter-left,
+  .persona-enter-right {
+    animation: none !important;
+  }
+  .persona-typo-item,
+  .persona-typo-word,
+  .persona-slash-overextend,
+  .persona-typo-sub,
+  .persona-page-enter-active,
+  .persona-page-leave-active {
+    transition: none !important;
+  }
+}
+/* Persona Party Stage (Seamless Background & Portrait Fade) */
+.persona-party-stage {
+  background: radial-gradient(circle at 75% 40%, #24070a 0%, #0a0a0a 58%, #050505 100%);
+}
+
+.persona-party-shards {
+  background-image:
+    linear-gradient(125deg, rgba(230, 0, 18, 0.14) 0%, transparent 32%),
+    linear-gradient(-35deg, rgba(255, 255, 255, 0.03) 0%, transparent 45%),
+    repeating-linear-gradient(
+      -25deg,
+      rgba(255, 255, 255, 0.015) 0px,
+      rgba(255, 255, 255, 0.015) 2px,
+      transparent 2px,
+      transparent 28px
+    );
+}
+
+.persona-portrait-fade {
+  -webkit-mask-image: radial-gradient(ellipse 68% 76% at 52% 44%, #000000 40%, rgba(0, 0, 0, 0.55) 66%, transparent 94%);
+  mask-image: radial-gradient(ellipse 68% 76% at 52% 44%, #000000 40%, rgba(0, 0, 0, 0.55) 66%, transparent 94%);
+}
+
+/* Floating Cards (Inspired by Jitter Floating Cards + Persona 5) */
+.persona-floating-card {
+  animation: personaFloatCard 4.6s ease-in-out infinite;
+  transition:
+    transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.22s ease,
+    box-shadow 0.28s ease,
+    filter 0.25s ease;
+  will-change: transform;
+}
+
+.persona-floating-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    125deg,
+    rgba(255, 255, 255, 0.16) 0%,
+    rgba(255, 255, 255, 0.03) 34%,
+    transparent 58%
+  );
+  pointer-events: none;
+  z-index: 2;
+}
+
+.persona-floating-deck:hover .persona-floating-card:not(:hover) {
+  filter: brightness(0.72) blur(0.6px);
+}
+
+.persona-floating-card:hover {
+  animation-play-state: paused;
+  z-index: 30;
+  transform: translateY(-12px) scale(1.07) rotate(0deg) !important;
+  border-color: #e60012;
+  box-shadow: 7px 7px 0 #e60012;
+}
+
+@keyframes personaFloatCard {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+/* Blend-Modes Collage Shuffle Transition */
+.persona-collage-shuffle-enter-active {
+  animation: personaShuffleIn 0.55s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.persona-collage-shuffle-leave-active {
+  animation: personaShuffleOut 0.22s ease-in both;
+}
+
+.persona-shuffle-slice-a {
+  animation: personaSliceA 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.persona-shuffle-slice-b {
+  animation: personaSliceB 0.65s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes personaShuffleIn {
+  0% {
+    opacity: 0;
+    transform: translateX(36px) scale(0.92) rotate(3deg);
+    filter: contrast(1.4) saturate(1.5);
+  }
+  55% {
+    opacity: 1;
+    transform: translateX(-6px) scale(1.02) rotate(-1deg);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0) scale(1) rotate(0deg);
+    filter: contrast(1) saturate(1);
+  }
+}
+
+@keyframes personaShuffleOut {
+  from {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: translateX(-28px) scale(0.95) rotate(-2deg);
+  }
+}
+
+@keyframes personaSliceA {
+  0% {
+    opacity: 0.9;
+    transform: translate(-38px, -22px) rotate(-8deg) scale(1.1);
+  }
+  60% {
+    opacity: 0.55;
+    transform: translate(12px, 8px) rotate(2deg) scale(1.03);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(0, 0) rotate(0deg) scale(1);
+  }
+}
+
+@keyframes personaSliceB {
+  0% {
+    opacity: 0.85;
+    transform: translate(42px, 24px) rotate(7deg) scale(1.08);
+  }
+  60% {
+    opacity: 0.45;
+    transform: translate(-10px, -6px) rotate(-2deg) scale(1.02);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(0, 0) rotate(0deg) scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .persona-floating-card,
+  .persona-collage-shuffle-enter-active,
+  .persona-collage-shuffle-leave-active,
+  .persona-shuffle-slice-a,
+  .persona-shuffle-slice-b {
+    animation: none !important;
   }
 }
