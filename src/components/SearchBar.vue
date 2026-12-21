@@ -12,6 +12,10 @@ const props = defineProps({
     type: String,
     default: 'Cari project',
   },
+  theme: {
+    type: String,
+    default: 'default',
+  },
 })
 
 const emit = defineEmits(['update:modelValue'])
@@ -31,7 +35,10 @@ function clearSearch() {
       {{ label }}
     </label>
 
-    <div class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3.5 text-neutral-400">
+    <div
+      class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3.5"
+      :class="props.theme === 'persona' ? 'text-[#ff4b59]' : 'text-neutral-400'"
+    >
       <svg
         class="h-4 w-4"
         viewBox="0 0 24 24"
@@ -53,7 +60,12 @@ function clearSearch() {
       type="search"
       :value="props.modelValue"
       :placeholder="props.placeholder"
-      class="w-full rounded-button border border-neutral-300 bg-white py-2.5 pl-10 pr-10 font-body text-sm text-neutral-900 placeholder:text-neutral-400 transition-colors focus:border-primary-500 focus:outline-none focus:ring-2 focus:ring-primary-500/20"
+      class="w-full py-2.5 pl-10 pr-10 font-body text-sm transition-colors focus:outline-none"
+      :class="
+        props.theme === 'persona'
+          ? 'border-2 border-white/25 bg-[#080808] text-white placeholder:text-neutral-500 focus:border-[#E60012] focus:shadow-[3px_3px_0_#E60012]'
+          : 'rounded-button border border-neutral-300 bg-white text-neutral-900 placeholder:text-neutral-400 focus:border-primary-500 focus:ring-2 focus:ring-primary-500/20'
+      "
       @input="handleInput"
     />
 
@@ -61,7 +73,12 @@ function clearSearch() {
       v-if="props.modelValue"
       type="button"
       aria-label="Hapus kata kunci pencarian"
-      class="absolute inset-y-0 right-0 flex items-center pr-3 text-neutral-400 transition-colors hover:text-neutral-700"
+      class="absolute inset-y-0 right-0 flex items-center pr-3 transition-colors"
+      :class="
+        props.theme === 'persona'
+          ? 'text-neutral-400 hover:text-[#ff4b59]'
+          : 'text-neutral-400 hover:text-neutral-700'
+      "
       @click="clearSearch"
     >
       <svg

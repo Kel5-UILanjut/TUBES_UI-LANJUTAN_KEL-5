@@ -5,6 +5,13 @@ import { useFilterStore } from '@/stores/filter'
 import { useMembersStore } from '@/stores/members'
 import { useProjectsStore } from '@/stores/projects'
 
+const props = defineProps({
+  isDarkTheme: {
+    type: Boolean,
+    default: false,
+  },
+})
+
 const route = useRoute()
 const projectsStore = useProjectsStore()
 const membersStore = useMembersStore()
@@ -128,7 +135,8 @@ const items = computed(() => {
       >
         <span
           v-if="index > 0"
-          class="mx-2 select-none text-neutral-400"
+          class="mx-2 select-none"
+          :class="props.isDarkTheme ? 'font-bold text-[#E60012]' : 'text-neutral-400'"
           aria-hidden="true"
         >
           /
@@ -137,7 +145,12 @@ const items = computed(() => {
         <router-link
           v-if="item.to"
           :to="item.to"
-          class="font-medium text-primary-600 transition-colors hover:text-primary-700 hover:underline"
+          class="transition-colors"
+          :class="
+            props.isDarkTheme
+              ? 'font-heading text-xs font-extrabold uppercase tracking-widest text-[#ff4b59] hover:text-white'
+              : 'font-medium text-primary-600 hover:text-primary-700 hover:underline'
+          "
           @click="item.action ? item.action() : undefined"
         >
           {{ item.label }}
@@ -146,7 +159,12 @@ const items = computed(() => {
         <span
           v-else
           aria-current="page"
-          class="max-w-[220px] truncate text-neutral-400 sm:max-w-xs md:max-w-md"
+          class="max-w-[220px] truncate sm:max-w-xs md:max-w-md"
+          :class="
+            props.isDarkTheme
+              ? 'font-heading text-xs font-bold uppercase tracking-wider text-neutral-400'
+              : 'text-neutral-400'
+          "
           :title="item.label"
         >
           {{ item.label }}

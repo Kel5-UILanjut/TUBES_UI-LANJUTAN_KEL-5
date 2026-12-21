@@ -9,6 +9,7 @@ import ProjectDetailView from '@/views/ProjectDetailView.vue'
 import ContactView from '@/views/ContactView.vue'
 import NotFoundView from '@/views/NotFoundView.vue'
 import { useAuthStore } from '@/stores/auth'
+import { triggerPageSwipe } from '@/composables/usePageTransition'
 
 const routes = [
   {
@@ -75,9 +76,8 @@ const router = createRouter({
   scrollBehavior(to, from, savedPosition) {
     if (savedPosition) {
       return savedPosition
-    } else {
-      return { top: 0, behavior: 'smooth' }
     }
+    return { top: 0, behavior: 'auto' }
   }
 })
 
@@ -96,7 +96,17 @@ router.beforeEach((to, from, next) => {
     return
   }
 
-  next()
+  // Initial app mount or query/hash change on same path: no page swipe
+  if (!from.matched.length || to.path === from.path) {
+    next()
+    return
+  }
+
+  // Return to Home sweeps Right -> Left; moving to other pages sweeps Left -> Right
+  const direction = to.path === '/' ? 'rtl' : 'ltr'
+  triggerPageSwipe(direction, () => {
+    next()
+  })
 })
 
 export default router

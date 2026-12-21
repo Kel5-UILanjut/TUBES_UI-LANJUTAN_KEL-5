@@ -5,6 +5,7 @@ import { useMembersStore } from '@/stores/members'
 import { useProjectsStore } from '@/stores/projects'
 import StateMessage from '@/components/StateMessage.vue'
 import RainCityOverlay from '@/components/RainCityOverlay.vue'
+import PersonaRansomTitle from '@/components/PersonaRansomTitle.vue'
 
 const router = useRouter()
 const membersStore = useMembersStore()
@@ -374,16 +375,18 @@ onBeforeUnmount(() => {
               <span class="inline-block skew-x-12">Kelompok 5 &bull; UI Lanjut</span>
             </div>
 
-            <h1 id="home-hero-heading" class="mt-5 select-none uppercase">
-              <span class="persona-display block text-5xl leading-[0.94] text-white sm:text-6xl lg:text-[clamp(3.2rem,min(4.2vw,8.2vh),4.5rem)]">
+            <h1 id="home-hero-heading" class="mt-5 select-none">
+              <span class="persona-display block uppercase text-5xl leading-[0.94] text-white sm:text-6xl lg:text-[clamp(3.2rem,min(4.2vw,8.2vh),4.5rem)]">
                 KARYA NYATA
               </span>
-              <span
-                class="persona-display my-1 inline-block -rotate-2 bg-[#E60012] px-4 py-0.5 text-5xl leading-[0.94] text-[#0A0A0A] shadow-[6px_6px_0_#000000] transition-transform duration-300 hover:rotate-0 hover:scale-[1.03] sm:text-6xl lg:text-[clamp(3.2rem,min(4.2vw,8.2vh),4.5rem)]"
-              >
-                KELOMPOK 5
+              <span class="my-2 block w-full max-w-[560px] sm:max-w-[640px] lg:max-w-[clamp(30rem,40vw,42rem)] transition-transform duration-300 hover:scale-[1.02]">
+                <span class="sr-only">Kelompok 5</span>
+                <PersonaRansomTitle
+                  text="Kelompok 5"
+                  svg-class="block h-auto w-full max-h-[120px] sm:max-h-[140px] lg:max-h-[clamp(6.8rem,15vh,9.2rem)]"
+                />
               </span>
-              <span class="persona-display persona-stroke block text-5xl leading-[0.94] sm:text-6xl lg:text-[clamp(3.2rem,min(4.2vw,8.2vh),4.5rem)]">
+              <span class="persona-display persona-stroke block uppercase text-5xl leading-[0.94] sm:text-6xl lg:text-[clamp(3.2rem,min(4.2vw,8.2vh),4.5rem)]">
                 UI LANJUT
               </span>
             </h1>
@@ -583,7 +586,7 @@ onBeforeUnmount(() => {
     <section
       id="highlight-projects"
       aria-labelledby="highlight-projects-heading"
-      class="persona-hero-bg relative overflow-hidden pt-28 pb-24 md:pt-32 md:pb-24 lg:min-h-[100dvh] lg:flex lg:items-center lg:pt-28 lg:pb-12 min-[1600px]:pt-32 min-[1600px]:pb-14"
+      class="persona-hero-bg relative overflow-hidden pt-56 pb-24 sm:pt-60 md:pt-60 md:pb-24 lg:min-h-[100dvh] lg:flex lg:items-center lg:pt-24 lg:pb-12 min-[1600px]:pt-28 min-[1600px]:pb-14"
     >
       <!-- Swapped Animated Sunburst & Halftone Dots (dari Seksi 1) -->
       <div class="persona-sunburst persona-sunburst-spin pointer-events-none absolute -inset-1/2" aria-hidden="true" />
@@ -600,7 +603,7 @@ onBeforeUnmount(() => {
         </span>
       </div>
 
-      <div class="relative z-10 mx-auto w-full max-w-7xl px-4 sm:px-8 lg:px-10 min-[1600px]:max-w-[1640px] min-[1600px]:px-14">
+      <div class="relative z-10 mx-auto w-full max-w-7xl px-4 sm:px-8 lg:pl-52 lg:pr-8 xl:pl-52 min-[1560px]:pl-24 min-[1600px]:max-w-[1640px] min-[1600px]:pl-56 min-[1880px]:pl-28 min-[1600px]:pr-14">
         <!-- State: Loading -->
         <StateMessage
           v-if="membersStore.isLoading"
@@ -638,7 +641,7 @@ onBeforeUnmount(() => {
         <div v-else class="space-y-8">
           <div class="grid grid-cols-1 items-center gap-8 lg:grid-cols-12">
             <!-- Kiri: Tipografi Spotlight Tanpa Card -->
-            <div class="lg:col-span-5 lg:pl-16 xl:pl-12 min-[1600px]:pl-0">
+            <div class="lg:col-span-5">
               <Transition name="persona-collage-shuffle" mode="out-in">
                 <div :key="activeMember.id" class="space-y-3.5 sm:space-y-4 min-[1600px]:space-y-5">
                   <div class="flex flex-wrap items-center gap-3">
@@ -654,9 +657,10 @@ onBeforeUnmount(() => {
 
                   <h2
                     id="highlight-projects-heading"
-                    class="persona-display text-5xl uppercase leading-[0.88] text-white sm:text-6xl lg:text-[clamp(2.85rem,6.8vh,5.8rem)]"
+                    class="w-full max-w-xl select-none min-[1600px]:max-w-2xl"
                   >
-                    {{ activeMember.name }}
+                    <span class="sr-only">{{ activeMember.name }}</span>
+                    <PersonaRansomTitle :text="activeMember.name" />
                   </h2>
 
                   <div class="inline-block -rotate-1 bg-white px-3.5 py-1 font-heading text-xs font-extrabold uppercase tracking-widest text-black shadow-[4px_4px_0_#E60012] min-[1600px]:px-4 min-[1600px]:py-1.5 min-[1600px]:text-sm min-[1600px]:shadow-[6px_6px_0_#E60012]">

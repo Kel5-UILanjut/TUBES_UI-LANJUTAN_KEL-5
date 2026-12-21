@@ -148,7 +148,7 @@ onBeforeUnmount(() => {
     class="pointer-events-none fixed left-2 z-40 select-none transition-all duration-300 sm:left-4 min-[1600px]:left-6"
     :class="
       props.isHeaderVisible
-        ? 'top-[68px] sm:top-[72px] min-[1600px]:top-[78px]'
+        ? 'top-[82px] sm:top-[88px] min-[1600px]:top-[106px]'
         : 'top-2 left-2 sm:top-3.5 sm:left-3.5'
     "
   >

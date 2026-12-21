@@ -12,6 +12,10 @@ const props = defineProps({
     type: String,
     default: 'Project',
   },
+  theme: {
+    type: String,
+    default: 'default',
+  },
 })
 
 const isModalOpen = ref(false)
@@ -112,7 +116,12 @@ onBeforeUnmount(() => {
     <!-- Empty State -->
     <div
       v-if="!hasImages"
-      class="flex flex-col items-center justify-center rounded-card border border-dashed border-neutral-300 bg-neutral-50 px-6 py-10 text-center"
+      class="flex flex-col items-center justify-center border border-dashed px-6 py-10 text-center"
+      :class="
+        theme === 'persona'
+          ? 'border-white/25 bg-black/50 text-neutral-400'
+          : 'rounded-card border-neutral-300 bg-neutral-50 text-neutral-400'
+      "
     >
       <svg
         class="mb-2 h-10 w-10 text-neutral-400"
@@ -128,7 +137,10 @@ onBeforeUnmount(() => {
           d="m2.25 15.75 5.159-5.159a2.25 2.25 0 0 1 3.182 0l5.159 5.159m-1.5-1.5 1.409-1.409a2.25 2.25 0 0 1 3.182 0l2.909 2.909m-18 3.75h16.5a1.5 1.5 0 0 0 1.5-1.5V6a1.5 1.5 0 0 0-1.5-1.5H3.75A1.5 1.5 0 0 0 2.25 6v12a1.5 1.5 0 0 0 1.5 1.5Zm10.5-11.25h.008v.008h-.008V8.25Zm.375 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Z"
         />
       </svg>
-      <p class="font-body text-sm font-medium text-neutral-500">
+      <p
+        class="font-body text-sm font-medium"
+        :class="theme === 'persona' ? 'text-neutral-400' : 'text-neutral-500'"
+      >
         Belum ada screenshot untuk project ini.
       </p>
     </div>
@@ -140,7 +152,12 @@ onBeforeUnmount(() => {
         :key="`${image.src}-${index}`"
         type="button"
         :aria-label="`Perbesar ${image.alt}`"
-        class="group relative aspect-video w-full overflow-hidden rounded-card border border-neutral-200 bg-neutral-100 text-left shadow-sm transition-all duration-200 hover:border-primary-300 hover:shadow-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-500"
+        class="group relative aspect-video w-full overflow-hidden text-left transition-all duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2"
+        :class="
+          theme === 'persona'
+            ? 'border-2 border-white/25 bg-black/80 shadow-[3px_3px_0_#000000] hover:border-[#E60012] hover:shadow-[4px_4px_0_#E60012] focus-visible:outline-[#E60012]'
+            : 'rounded-card border border-neutral-200 bg-neutral-100 shadow-sm hover:border-primary-300 hover:shadow-md focus-visible:outline-primary-500'
+        "
         @click="openPreview(index)"
       >
         <img
@@ -153,7 +170,8 @@ onBeforeUnmount(() => {
         />
         <div
           v-else
-          class="flex h-full w-full flex-col items-center justify-center gap-1.5 bg-neutral-100 p-3 text-center text-neutral-400"
+          class="flex h-full w-full flex-col items-center justify-center gap-1.5 p-3 text-center"
+          :class="theme === 'persona' ? 'bg-neutral-900 text-neutral-500' : 'bg-neutral-100 text-neutral-400'"
         >
           <svg
             class="h-8 w-8"
@@ -173,7 +191,8 @@ onBeforeUnmount(() => {
         </div>
 
         <span
-          class="pointer-events-none absolute bottom-2 right-2 rounded-badge bg-neutral-900/70 px-2 py-0.5 font-body text-xs font-medium text-white opacity-0 transition-opacity duration-150 group-hover:opacity-100"
+          class="pointer-events-none absolute bottom-2 right-2 px-2 py-0.5 font-body text-xs font-bold uppercase tracking-wider text-white opacity-0 transition-opacity duration-150 group-hover:opacity-100"
+          :class="theme === 'persona' ? '-skew-x-12 bg-[#E60012] shadow-[2px_2px_0_#ffffff]' : 'rounded-badge bg-neutral-900/70 normal-case tracking-normal font-medium'"
         >
           Perbesar
         </span>
@@ -184,11 +203,13 @@ onBeforeUnmount(() => {
     <BaseModal
       v-model="isModalOpen"
       :title="`Preview Screenshot (${activeIndex + 1} / ${normalizedImages.length})`"
+      :theme="theme"
       max-width-class="max-w-4xl"
     >
       <div v-if="activeImage" class="space-y-4">
         <div
-          class="flex min-h-[220px] items-center justify-center overflow-hidden rounded-card border border-neutral-200 bg-neutral-50 p-2"
+          class="flex min-h-[220px] items-center justify-center overflow-hidden p-2"
+          :class="theme === 'persona' ? 'border border-white/20 bg-black/80' : 'rounded-card border border-neutral-200 bg-neutral-50'"
         >
           <img
             v-if="!isImageFailed(activeIndex)"
@@ -221,7 +242,7 @@ onBeforeUnmount(() => {
           </div>
         </div>
 
-        <p class="text-center font-body text-sm text-neutral-600">
+        <p class="text-center font-body text-sm" :class="theme === 'persona' ? 'text-neutral-300' : 'text-neutral-600'">
           {{ activeImage.alt }}
         </p>
       </div>
