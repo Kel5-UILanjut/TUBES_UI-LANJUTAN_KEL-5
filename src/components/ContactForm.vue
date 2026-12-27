@@ -99,9 +99,9 @@ async function handleSubmit() {
 </script>
 
 <template>
-  <div class="rounded-card border border-neutral-200 bg-white p-6 shadow-sm md:p-8">
-    <div class="mb-6">
-      <h2 class="font-heading text-xl font-semibold text-neutral-900">
+  <div class="studio-card p-6 md:p-8">
+    <div class="mb-6 border-b border-neutral-100 pb-4">
+      <h2 class="font-heading text-xl font-bold text-neutral-900">
         Kirim Pesan
       </h2>
       <p class="mt-1 font-body text-sm text-neutral-600">

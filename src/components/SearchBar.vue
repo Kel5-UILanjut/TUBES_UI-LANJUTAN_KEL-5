@@ -53,7 +53,7 @@ function clearSearch() {
       type="search"
       :value="props.modelValue"
       :placeholder="props.placeholder"
-      class="w-full rounded-button border border-neutral-300 bg-white py-2.5 pl-10 pr-10 font-body text-sm text-neutral-900 placeholder:text-neutral-400 transition-colors focus:border-primary-500 focus:outline-none focus:ring-2 focus:ring-primary-500/20"
+      class="w-full rounded-xl border border-neutral-200 bg-neutral-50/70 py-2.5 pl-10 pr-10 font-body text-sm text-neutral-900 placeholder:text-neutral-400 shadow-xs transition-all focus:border-primary-500 focus:bg-white focus:outline-none focus:ring-4 focus:ring-primary-500/15"
       @input="handleInput"
     />
 

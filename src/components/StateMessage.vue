@@ -44,7 +44,7 @@ const ariaRole = computed(() => (props.type === 'error' ? 'alert' : 'status'))
   <div
     :role="ariaRole"
     aria-live="polite"
-    class="flex flex-col items-center justify-center rounded-card border border-neutral-200 bg-white px-6 py-12 text-center shadow-sm"
+    class="studio-card flex flex-col items-center justify-center px-6 py-14 text-center"
   >
     <!-- Loading -->
     <template v-if="type === 'loading'">
