@@ -44,7 +44,7 @@ const detailRoute = computed(() => (hasId.value ? `/projects/${props.project.id}
 <template>
   <router-link
     :to="detailRoute"
-    class="group flex h-full flex-col overflow-hidden rounded-card border border-neutral-200 bg-white shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-primary-200 hover:shadow-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-500"
+    class="studio-card group flex h-full flex-col overflow-hidden transition-all duration-200 hover:-translate-y-1 hover:border-primary-300/80 hover:shadow-xl hover:shadow-primary-950/[0.08] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-500"
   >
     <!-- Thumbnail (screenshots[0] dengan fallback placeholder) -->
     <div class="relative aspect-video w-full overflow-hidden bg-neutral-100">
@@ -52,13 +52,13 @@ const detailRoute = computed(() => (hasId.value ? `/projects/${props.project.id}
         v-if="hasThumbnail"
         :src="thumbnailSrc"
         :alt="`Thumbnail ${projectTitle}`"
-        class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
+        class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
         loading="lazy"
         @error="imageError = true"
       />
       <div
         v-else
-        class="flex h-full w-full flex-col items-center justify-center gap-2 bg-neutral-100 text-neutral-400"
+        class="flex h-full w-full flex-col items-center justify-center gap-2 bg-gradient-to-br from-neutral-100 to-neutral-200/70 text-neutral-400"
         aria-label="Gambar project tidak tersedia"
       >
         <svg
@@ -78,19 +78,33 @@ const detailRoute = computed(() => (hasId.value ? `/projects/${props.project.id}
         <span class="font-body text-xs font-medium">Preview tidak tersedia</span>
       </div>
 
-      <!-- Badge Kategori -->
+      <!-- Subtle Dark Scrim + Hover Accent -->
+      <div
+        class="pointer-events-none absolute inset-0 bg-gradient-to-t from-neutral-900/45 via-transparent to-transparent opacity-60 transition-opacity duration-200 group-hover:opacity-80"
+        aria-hidden="true"
+      />
+
+      <!-- Floating Category Pill -->
       <span
         v-if="projectCategory"
-        class="badge-category absolute left-3 top-3 shadow-sm"
+        class="absolute left-3 top-3 inline-flex items-center gap-1.5 rounded-full bg-white/95 px-3 py-1 font-body text-xs font-semibold text-neutral-900 shadow-sm ring-1 ring-black/5 backdrop-blur-md"
       >
-        {{ projectCategory }}
+        <span class="h-1.5 w-1.5 rounded-full bg-secondary-500" aria-hidden="true" />
+        <span>{{ projectCategory }}</span>
+      </span>
+
+      <span
+        class="pointer-events-none absolute right-3 top-3 inline-flex h-7 w-7 items-center justify-center rounded-full bg-neutral-900/70 text-xs font-bold text-white opacity-0 backdrop-blur transition-all duration-200 group-hover:opacity-100"
+        aria-hidden="true"
+      >
+        &#8599;
       </span>
     </div>
 
     <!-- Konten Card -->
     <div class="flex flex-1 flex-col p-5">
       <h3
-        class="line-clamp-2 font-heading text-lg font-semibold text-neutral-900 transition-colors group-hover:text-primary-600"
+        class="line-clamp-2 font-heading text-lg font-bold leading-snug text-neutral-900 transition-colors group-hover:text-primary-600"
       >
         {{ projectTitle }}
       </h3>
@@ -111,13 +125,13 @@ const detailRoute = computed(() => (hasId.value ? `/projects/${props.project.id}
         <li
           v-for="tech in visibleTechs"
           :key="tech"
-          class="rounded-badge bg-neutral-100 px-2.5 py-0.5 font-body text-xs font-medium text-neutral-700"
+          class="rounded-badge border border-neutral-200/80 bg-neutral-50 px-2.5 py-0.5 font-body text-xs font-medium text-neutral-700"
         >
           {{ tech }}
         </li>
         <li
           v-if="extraTechsCount > 0"
-          class="rounded-badge bg-neutral-100 px-2.5 py-0.5 font-body text-xs font-medium text-neutral-500"
+          class="rounded-badge border border-primary-200 bg-primary-50 px-2.5 py-0.5 font-body text-xs font-semibold text-primary-700"
         >
           +{{ extraTechsCount }}
         </li>
@@ -125,11 +139,11 @@ const detailRoute = computed(() => (hasId.value ? `/projects/${props.project.id}
 
       <!-- CTA Footer -->
       <div class="mt-auto flex items-center justify-between border-t border-neutral-100 pt-4">
-        <span class="font-body text-sm font-semibold text-primary-600 group-hover:text-primary-700">
+        <span class="font-body text-sm font-semibold text-primary-600 transition-colors group-hover:text-primary-700">
           Lihat Detail
         </span>
         <span
-          class="font-body text-sm font-semibold text-primary-600 transition-transform duration-150 group-hover:translate-x-1"
+          class="inline-flex h-7 w-7 items-center justify-center rounded-full bg-primary-50 font-body text-sm font-semibold text-primary-600 transition-all duration-200 group-hover:translate-x-0.5 group-hover:bg-primary-600 group-hover:text-white"
           aria-hidden="true"
         >
           &rarr;

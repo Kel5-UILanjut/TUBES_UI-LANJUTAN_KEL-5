@@ -198,11 +198,11 @@ watch(member, (val) => {
 <template>
   <section class="developer-profile-view space-y-6" aria-labelledby="dev-heading">
     <!-- Header Bar -->
-    <header class="rounded-card border border-neutral-200 bg-white p-6 shadow-sm">
-      <div class="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
+    <header class="studio-hero-banner relative overflow-hidden rounded-3xl p-6 text-white shadow-xl shadow-primary-950/15 md:p-8">
+      <div class="relative z-10 flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
         <div class="flex items-center gap-4">
           <div
-            class="flex h-14 w-14 shrink-0 items-center justify-center overflow-hidden rounded-full border-2 border-primary-100 bg-primary-50"
+            class="flex h-16 w-16 shrink-0 items-center justify-center overflow-hidden rounded-2xl border-2 border-white/25 bg-white/10"
           >
             <img
               v-if="member?.avatar && !avatarError"
@@ -211,17 +211,19 @@ watch(member, (val) => {
               class="h-full w-full object-cover"
               @error="avatarError = true"
             />
-            <span v-else class="font-heading text-lg font-bold text-primary-700">
+            <span v-else class="font-heading text-lg font-bold text-white">
               {{ initials }}
             </span>
           </div>
 
           <div class="min-w-0">
-            <span class="badge-category">Developer Workspace</span>
-            <h1 id="dev-heading" class="mt-1 font-heading text-xl font-bold text-neutral-900 md:text-2xl">
+            <span class="inline-flex items-center rounded-full border border-white/15 bg-white/10 px-2.5 py-0.5 font-body text-xs font-semibold text-secondary-200">
+              Developer Workspace
+            </span>
+            <h1 id="dev-heading" class="mt-1.5 font-heading text-xl font-extrabold text-white md:text-2xl">
               Edit Profil: {{ member?.name || 'Memuat...' }}
             </h1>
-            <p class="font-body text-sm text-neutral-500">
+            <p class="font-body text-sm text-neutral-300">
               {{ member?.email || '' }}
               <span v-if="member?.role"> &bull; {{ member.role }}</span>
             </p>
@@ -232,13 +234,17 @@ watch(member, (val) => {
           <router-link
             v-if="memberId"
             :to="`/about/${memberId}`"
-            class="inline-flex items-center justify-center rounded-button border border-primary-600 px-4 py-2 font-body text-sm font-medium text-primary-600 transition-colors hover:bg-primary-50"
+            class="inline-flex items-center justify-center rounded-button border border-white/25 bg-white/10 px-4 py-2 font-body text-sm font-semibold text-white backdrop-blur-sm transition-colors hover:bg-white/20 hover:text-white"
           >
             Lihat Profil Publik
           </router-link>
-          <BaseButton variant="ghost" size="sm" @click="handleLogout">
+          <button
+            type="button"
+            class="inline-flex items-center justify-center rounded-button border border-red-400/40 bg-red-500/20 px-4 py-2 font-body text-sm font-semibold text-red-100 transition-colors hover:bg-red-500/35"
+            @click="handleLogout"
+          >
             Logout
-          </BaseButton>
+          </button>
         </div>
       </div>
     </header>

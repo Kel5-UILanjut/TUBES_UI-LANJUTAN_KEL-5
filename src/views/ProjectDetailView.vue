@@ -133,57 +133,68 @@ watch(projectId, (newId, oldId) => {
     <!-- Konten Detail Project -->
     <template v-else>
       <!-- Header Project -->
-      <header class="rounded-card border border-neutral-200 bg-white p-6 shadow-sm md:p-8">
-        <div class="flex flex-wrap items-center gap-3">
-          <span v-if="project.category" class="badge-category">
-            {{ project.category }}
-          </span>
-          <span class="font-body text-xs font-medium text-neutral-500">
-            ID Project #{{ project.id }}
-          </span>
-        </div>
+      <header class="studio-hero-banner relative overflow-hidden rounded-3xl p-6 text-white shadow-xl shadow-primary-950/15 md:p-10">
+        <div
+          class="pointer-events-none absolute -right-20 -top-20 h-60 w-60 rounded-full bg-primary-500/20 blur-3xl"
+          aria-hidden="true"
+        />
 
-        <h1
-          id="project-detail-heading"
-          class="mt-4 font-heading text-2xl font-bold text-neutral-900 md:text-3xl"
-        >
-          {{ project.title }}
-        </h1>
+        <div class="relative z-10">
+          <div class="flex flex-wrap items-center gap-3">
+            <span
+              v-if="project.category"
+              class="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/10 px-3 py-1 font-body text-xs font-semibold text-secondary-200"
+            >
+              <span class="h-1.5 w-1.5 rounded-full bg-secondary-400" aria-hidden="true" />
+              <span>{{ project.category }}</span>
+            </span>
+            <span class="rounded-full bg-white/10 px-3 py-1 font-body text-xs font-medium text-neutral-300">
+              ID Project #{{ project.id }}
+            </span>
+          </div>
 
-        <p v-if="project.summary" class="mt-3 max-w-3xl font-body text-base leading-relaxed text-neutral-600">
-          {{ project.summary }}
-        </p>
-
-        <!-- Action Links: Repo & Demo -->
-        <div class="mt-6 flex flex-wrap items-center gap-3">
-          <a
-            v-if="project.repoUrl"
-            :href="project.repoUrl"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="inline-flex items-center gap-2 rounded-button bg-primary-600 px-4 py-2 font-body text-sm font-semibold text-white transition-colors hover:bg-primary-700 hover:text-white"
+          <h1
+            id="project-detail-heading"
+            class="mt-4 font-heading text-2xl font-extrabold tracking-tight text-white md:text-4xl"
           >
-            <span>Lihat Repository</span>
-            <span aria-hidden="true">&#8599;</span>
-          </a>
+            {{ project.title }}
+          </h1>
 
-          <a
-            v-if="project.demoUrl"
-            :href="project.demoUrl"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="inline-flex items-center gap-2 rounded-button border border-primary-600 bg-transparent px-4 py-2 font-body text-sm font-semibold text-primary-600 transition-colors hover:bg-primary-50"
-          >
-            <span>Buka Live Demo</span>
-            <span aria-hidden="true">&#8599;</span>
-          </a>
+          <p v-if="project.summary" class="mt-3 max-w-3xl font-body text-sm leading-relaxed text-neutral-300 md:text-base">
+            {{ project.summary }}
+          </p>
 
-          <span
-            v-if="!project.repoUrl && !project.demoUrl"
-            class="rounded-badge bg-neutral-100 px-3 py-1.5 font-body text-xs font-medium text-neutral-600"
-          >
-            Link repository / demo belum dipublikasikan
-          </span>
+          <!-- Action Links: Repo & Demo -->
+          <div class="mt-6 flex flex-wrap items-center gap-3">
+            <a
+              v-if="project.repoUrl"
+              :href="project.repoUrl"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-2 rounded-button bg-primary-500 px-5 py-2.5 font-body text-sm font-semibold text-white shadow-lg shadow-primary-500/30 transition-colors hover:bg-primary-400 hover:text-white"
+            >
+              <span>Lihat Repository</span>
+              <span aria-hidden="true">&#8599;</span>
+            </a>
+
+            <a
+              v-if="project.demoUrl"
+              :href="project.demoUrl"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-2 rounded-button border border-white/25 bg-white/10 px-5 py-2.5 font-body text-sm font-semibold text-white backdrop-blur-sm transition-colors hover:bg-white/20 hover:text-white"
+            >
+              <span>Buka Live Demo</span>
+              <span aria-hidden="true">&#8599;</span>
+            </a>
+
+            <span
+              v-if="!project.repoUrl && !project.demoUrl"
+              class="rounded-full border border-white/15 bg-white/10 px-3.5 py-1.5 font-body text-xs font-medium text-neutral-300"
+            >
+              Link repository / demo belum dipublikasikan
+            </span>
+          </div>
         </div>
       </header>
 
@@ -192,35 +203,39 @@ watch(projectId, (newId, oldId) => {
         <!-- Kolom Utama (2/3) -->
         <div class="space-y-6 lg:col-span-2">
           <!-- Latar Belakang & Tujuan -->
-          <div class="rounded-card border border-neutral-200 bg-white p-6 shadow-sm">
-            <h2 class="font-heading text-xl font-semibold text-neutral-900">
-              Latar Belakang
-            </h2>
-            <p class="mt-3 font-body text-sm leading-relaxed text-neutral-600 md:text-base">
-              {{ project.background || 'Informasi latar belakang belum tersedia.' }}
-            </p>
+          <div class="studio-card space-y-6 p-6 md:p-7">
+            <div class="border-l-4 border-primary-500 pl-4">
+              <h2 class="font-heading text-xl font-bold text-neutral-900">
+                Latar Belakang
+              </h2>
+              <p class="mt-2 font-body text-sm leading-relaxed text-neutral-600 md:text-base">
+                {{ project.background || 'Informasi latar belakang belum tersedia.' }}
+              </p>
+            </div>
 
-            <h2 class="mt-6 font-heading text-xl font-semibold text-neutral-900">
-              Tujuan Project
-            </h2>
-            <p class="mt-3 font-body text-sm leading-relaxed text-neutral-600 md:text-base">
-              {{ project.goal || 'Informasi tujuan project belum tersedia.' }}
-            </p>
+            <div class="border-l-4 border-secondary-400 pl-4">
+              <h2 class="font-heading text-xl font-bold text-neutral-900">
+                Tujuan Project
+              </h2>
+              <p class="mt-2 font-body text-sm leading-relaxed text-neutral-600 md:text-base">
+                {{ project.goal || 'Informasi tujuan project belum tersedia.' }}
+              </p>
+            </div>
           </div>
 
           <!-- Fitur Utama -->
-          <div class="rounded-card border border-neutral-200 bg-white p-6 shadow-sm">
-            <h2 class="font-heading text-xl font-semibold text-neutral-900">
+          <div class="studio-card p-6 md:p-7">
+            <h2 class="font-heading text-xl font-bold text-neutral-900">
               Fitur Utama
             </h2>
-            <ul v-if="features.length > 0" class="mt-4 space-y-2.5">
+            <ul v-if="features.length > 0" class="mt-4 space-y-3">
               <li
                 v-for="(feature, idx) in features"
                 :key="idx"
-                class="flex items-start gap-3 font-body text-sm leading-relaxed text-neutral-700 md:text-base"
+                class="flex items-start gap-3 rounded-xl border border-neutral-100 bg-neutral-50/70 p-3 font-body text-sm leading-relaxed text-neutral-700 md:text-base"
               >
                 <span
-                  class="mt-1 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-primary-100 text-xs font-bold text-primary-700"
+                  class="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-primary-600 text-xs font-bold text-white"
                   aria-hidden="true"
                 >
                   &#10003;
@@ -234,12 +249,12 @@ watch(projectId, (newId, oldId) => {
           </div>
 
           <!-- Galeri Screenshot (ImageGallery - W3-SHAFA-01) -->
-          <div class="rounded-card border border-neutral-200 bg-white p-6 shadow-sm">
+          <div class="studio-card p-6 md:p-7">
             <div class="mb-4 flex items-center justify-between gap-2">
-              <h2 class="font-heading text-xl font-semibold text-neutral-900">
+              <h2 class="font-heading text-xl font-bold text-neutral-900">
                 Galeri Screenshot
               </h2>
-              <span v-if="screenshots.length > 0" class="font-body text-xs text-neutral-500">
+              <span v-if="screenshots.length > 0" class="rounded-full bg-primary-50 px-3 py-1 font-body text-xs font-medium text-primary-700">
                 Klik gambar untuk memperbesar
               </span>
             </div>
@@ -251,15 +266,15 @@ watch(projectId, (newId, oldId) => {
         <!-- Sidebar (1/3) -->
         <aside class="space-y-6">
           <!-- Teknologi -->
-          <div class="rounded-card border border-neutral-200 bg-white p-6 shadow-sm">
-            <h2 class="font-heading text-lg font-semibold text-neutral-900">
+          <div class="studio-card p-6">
+            <h2 class="font-heading text-lg font-bold text-neutral-900">
               Teknologi yang Digunakan
             </h2>
             <ul v-if="technologies.length > 0" class="mt-4 flex flex-wrap gap-2">
               <li
                 v-for="tech in technologies"
                 :key="tech"
-                class="rounded-badge bg-neutral-100 px-3 py-1 font-body text-xs font-medium text-neutral-700"
+                class="rounded-badge border border-neutral-200 bg-neutral-50 px-3 py-1 font-body text-xs font-semibold text-neutral-700"
               >
                 {{ tech }}
               </li>
@@ -270,8 +285,8 @@ watch(projectId, (newId, oldId) => {
           </div>
 
           <!-- Kontribusi Anggota -->
-          <div class="rounded-card border border-neutral-200 bg-white p-6 shadow-sm">
-            <h2 class="font-heading text-lg font-semibold text-neutral-900">
+          <div class="studio-card p-6">
+            <h2 class="font-heading text-lg font-bold text-neutral-900">
               Kontribusi Pembuat
             </h2>
             <p class="mt-3 font-body text-sm leading-relaxed text-neutral-600">
@@ -280,8 +295,8 @@ watch(projectId, (newId, oldId) => {
           </div>
 
           <!-- Profil Pembuat Project -->
-          <div class="rounded-card border border-neutral-200 bg-white p-6 shadow-sm">
-            <h2 class="font-heading text-lg font-semibold text-neutral-900">
+          <div class="studio-card p-6">
+            <h2 class="font-heading text-lg font-bold text-neutral-900">
               Dibuat Oleh
             </h2>
 

@@ -39,27 +39,45 @@ onMounted(() => {
 
 <template>
   <div class="projects-view space-y-8">
-    <!-- Header Showcase -->
-    <section
-      aria-labelledby="projects-heading"
-      class="rounded-card border border-neutral-200 bg-white p-6 shadow-sm md:p-8"
-    >
-      <span class="badge-category mb-3">Portofolio Tim</span>
-      <h1
-        id="projects-heading"
-        class="font-heading text-2xl font-bold tracking-tight text-neutral-900 md:text-3xl"
-      >
-        Project Showcase
-      </h1>
-      <p class="mt-2 max-w-2xl font-body text-sm leading-relaxed text-neutral-600 md:text-base">
-        Jelajahi seluruh project unggulan yang dikerjakan oleh anggota tim kami. Gunakan pencarian
-        atau filter kategori untuk menemukan project yang relevan.
-      </p>
+    <!-- Header Showcase & Elevated Search/Filter Panel -->
+    <section aria-labelledby="projects-heading" class="space-y-4">
+      <div class="studio-hero-banner relative overflow-hidden rounded-3xl p-6 text-white shadow-xl shadow-primary-950/15 sm:p-8 md:p-10">
+        <div
+          class="pointer-events-none absolute -right-16 -top-16 h-56 w-56 rounded-full bg-primary-500/20 blur-3xl"
+          aria-hidden="true"
+        />
+        <div class="relative z-10 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+          <div class="max-w-2xl">
+            <span class="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-3 py-1 font-body text-xs font-semibold text-secondary-200">
+              <span class="h-1.5 w-1.5 rounded-full bg-secondary-400" aria-hidden="true" />
+              <span>Portofolio Tim</span>
+            </span>
+            <h1
+              id="projects-heading"
+              class="mt-3 font-heading text-3xl font-extrabold tracking-tight text-white md:text-4xl"
+            >
+              Project Showcase
+            </h1>
+            <p class="mt-2 font-body text-sm leading-relaxed text-neutral-300 md:text-base">
+              Jelajahi seluruh project unggulan yang dikerjakan oleh anggota tim kami. Gunakan pencarian
+              atau filter kategori untuk menemukan project yang relevan.
+            </p>
+          </div>
+
+          <div
+            v-if="!projectsStore.isLoading && !projectsStore.hasError && !projectsStore.isEmpty"
+            class="inline-flex items-center gap-2 self-start rounded-2xl border border-white/15 bg-white/10 px-4 py-2.5 backdrop-blur-sm md:self-auto"
+          >
+            <span class="font-heading text-xl font-extrabold text-white">{{ totalProjects }}</span>
+            <span class="font-body text-xs font-medium text-neutral-300">Karya Terdokumentasi</span>
+          </div>
+        </div>
+      </div>
 
       <!-- Bar Pencarian & Dropdown Filter Kategori -->
       <div
         v-if="!projectsStore.isLoading && !projectsStore.hasError && !projectsStore.isEmpty"
-        class="mt-6 space-y-4 border-t border-neutral-100 pt-5"
+        class="studio-card p-4 sm:p-5"
       >
         <div class="flex flex-col gap-3 sm:flex-row sm:items-center">
           <div class="flex-1">
@@ -74,20 +92,29 @@ onMounted(() => {
           <button
             v-if="filterStore.isFiltered"
             type="button"
-            class="inline-flex items-center justify-center gap-1.5 rounded-button border border-neutral-300 bg-white px-4 py-2.5 font-body text-sm font-semibold text-neutral-700 transition-colors hover:border-primary-300 hover:bg-neutral-50 hover:text-primary-700"
+            class="inline-flex items-center justify-center gap-1.5 rounded-xl border border-neutral-300 bg-white px-4 py-2.5 font-body text-sm font-semibold text-neutral-700 shadow-xs transition-colors hover:border-primary-300 hover:bg-primary-50 hover:text-primary-700"
             @click="handleResetFilters"
           >
             Reset Filter
           </button>
         </div>
 
-        <p class="font-body text-sm text-neutral-600">
-          Menampilkan
-          <span class="font-semibold text-neutral-900">{{ filteredCount }}</span>
-          dari
-          <span class="font-semibold text-neutral-900">{{ totalProjects }}</span>
-          project
-        </p>
+        <div class="mt-3.5 flex flex-wrap items-center justify-between gap-2 border-t border-neutral-100 pt-3">
+          <p class="font-body text-sm text-neutral-600">
+            Menampilkan
+            <span class="font-semibold text-primary-700">{{ filteredCount }}</span>
+            dari
+            <span class="font-semibold text-neutral-900">{{ totalProjects }}</span>
+            project
+          </p>
+
+          <span
+            v-if="selectedCategory !== 'all'"
+            class="badge-category"
+          >
+            Kategori: {{ selectedCategory }}
+          </span>
+        </div>
       </div>
     </section>
 
