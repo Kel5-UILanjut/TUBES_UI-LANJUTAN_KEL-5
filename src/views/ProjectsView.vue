@@ -1,6 +1,7 @@
 <script setup>
 import { computed, onMounted } from 'vue'
 import { useProjectsStore } from '@/stores/projects'
+import { useMembersStore } from '@/stores/members'
 import { useFilterStore } from '@/stores/filter'
 import SearchBar from '@/components/SearchBar.vue'
 import CategoryFilter from '@/components/CategoryFilter.vue'
@@ -8,6 +9,7 @@ import ProjectCard from '@/components/ProjectCard.vue'
 import StateMessage from '@/components/StateMessage.vue'
 
 const projectsStore = useProjectsStore()
+const membersStore = useMembersStore()
 const filterStore = useFilterStore()
 
 const searchQuery = computed({
@@ -30,10 +32,12 @@ function handleResetFilters() {
 
 function handleRetry() {
   projectsStore.fetchAll({ force: true })
+  membersStore.fetchAll({ force: true })
 }
 
 onMounted(() => {
   projectsStore.fetchAll()
+  membersStore.fetchAll()
 })
 </script>
 
@@ -166,6 +170,7 @@ onMounted(() => {
           v-for="project in filteredProjects"
           :key="project.id"
           :project="project"
+          :member="membersStore.getById(project.memberId)"
         />
       </div>
     </section>
