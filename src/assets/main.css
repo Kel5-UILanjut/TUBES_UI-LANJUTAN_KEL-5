@@ -163,7 +163,7 @@
   /* Dark Midnight Indigo studio banner surface */
   .studio-hero-banner {
     background:
-      radial-gradient(circle at 88% 18%, rgba(74, 93, 235, 0.34) 0%, transparent 48%),
+      radial-gradient(circle at 88% 18%, rgba(112, 112, 119, 0.34) 0%, transparent 48%),
       radial-gradient(circle at 12% 88%, rgba(250, 159, 37, 0.16) 0%, transparent 42%),
       linear-gradient(135deg, #0f172a 0%, #171e45 55%, #1e293b 100%);
   }

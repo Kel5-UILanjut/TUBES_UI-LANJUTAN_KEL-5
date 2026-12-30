@@ -16,14 +16,18 @@ const ERROR_TEST_PORT = 5174
 const ERROR_TEST_URL = `http://localhost:${ERROR_TEST_PORT}`
 
 async function findActiveSearchInput(driver) {
-  const inputs = await driver.findElements(
-    By.css('main input[type="search"]:not([disabled]), main input[type="text"]:not([disabled])')
+  await driver.wait(
+    until.elementLocated(By.css('main a[href^="/projects/"]')),
+    TIMEOUT_MS
   )
-  assert.ok(
-    inputs.length > 0,
-    'Input search aktif tidak ditemukan di /projects (W3-RICO-02 belum ter-merge / masih disabled placeholder)'
+  const input = await driver.wait(
+    until.elementLocated(
+      By.css('main input[type="search"]:not([disabled]), main input[type="text"]:not([disabled])')
+    ),
+    TIMEOUT_MS
   )
-  return inputs[0]
+  await driver.wait(until.elementIsVisible(input), TIMEOUT_MS)
+  return input
 }
 
 async function testSearchWithResults(driver) {
@@ -125,6 +129,8 @@ async function testSimulatedApiErrorState(driver) {
     assert.ok(errorText.length > 0, 'Pesan error StateMessage tidak boleh kosong')
 
     const retryBtn = await errorBox.findElement(By.css('button'))
+    await driver.executeScript("arguments[0].scrollIntoView({ block: 'center' })", retryBtn)
+    await driver.sleep(150)
     assert.ok(await retryBtn.isDisplayed(), 'Tombol Coba Lagi harus tampil pada error state')
     await retryBtn.click()
 
