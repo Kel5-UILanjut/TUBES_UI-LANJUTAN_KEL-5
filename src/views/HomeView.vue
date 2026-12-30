@@ -1,15 +1,20 @@
 <script setup>
 import { computed, onMounted } from 'vue'
 import { useProjectsStore } from '@/stores/projects'
+import { useMembersStore } from '@/stores/members'
 import ProjectCard from '@/components/ProjectCard.vue'
 import StateMessage from '@/components/StateMessage.vue'
 
 const projectsStore = useProjectsStore()
+const membersStore = useMembersStore()
 
 const highlightedProjects = computed(() => projectsStore.items.slice(0, 3))
 
 async function loadHighlights(force = false) {
-  await projectsStore.fetchAll({ force })
+  await Promise.all([
+    projectsStore.fetchAll({ force }),
+    membersStore.fetchAll({ force }),
+  ])
 }
 
 onMounted(() => {
@@ -142,6 +147,7 @@ onMounted(() => {
           v-for="project in highlightedProjects"
           :key="project.id"
           :project="project"
+          :member="membersStore.getById(project.memberId)"
         />
       </div>
     </section>

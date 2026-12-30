@@ -6,11 +6,16 @@ const props = defineProps({
     type: Object,
     required: true,
   },
+  member: {
+    type: Object,
+    default: null,
+  },
 })
 
 const MAX_VISIBLE_TECHS = 4
 
 const imageError = ref(false)
+const avatarError = ref(false)
 
 const thumbnailSrc = computed(() => {
   if (Array.isArray(props.project?.screenshots) && props.project.screenshots.length > 0) {
@@ -23,7 +28,23 @@ watch(thumbnailSrc, () => {
   imageError.value = false
 })
 
+const memberName = computed(() => props.member?.name?.trim() || '')
+const memberAvatar = computed(() => props.member?.avatar?.trim() || '')
+
+watch(memberAvatar, () => {
+  avatarError.value = false
+})
+
 const hasThumbnail = computed(() => Boolean(thumbnailSrc.value) && !imageError.value)
+const hasMemberAvatar = computed(() => Boolean(memberAvatar.value) && !avatarError.value)
+const memberInitials = computed(() => {
+  if (!memberName.value) return ''
+  return memberName.value
+    .split(/\s+/)
+    .slice(0, 2)
+    .map((part) => part[0]?.toUpperCase() || '')
+    .join('')
+})
 
 const projectTitle = computed(() => props.project?.title?.trim() || 'Judul Project')
 const projectSummary = computed(() => props.project?.summary?.trim() || '')
@@ -99,6 +120,29 @@ const detailRoute = computed(() => (hasId.value ? `/projects/${props.project.id}
       >
         &#8599;
       </span>
+
+      <!-- Lingkaran Profil Pembuat Project -->
+      <div
+        v-if="props.member"
+        :title="`Dikerjakan oleh ${memberName || 'Anggota Tim'}`"
+        class="absolute bottom-3 right-3 z-10 h-10 w-10 overflow-hidden rounded-full bg-white shadow-md ring-2 ring-white transition-transform duration-200 group-hover:scale-105"
+      >
+        <img
+          v-if="hasMemberAvatar"
+          :src="memberAvatar"
+          :alt="`Foto ${memberName || 'pembuat project'}`"
+          class="h-full w-full object-cover object-top"
+          loading="lazy"
+          @error="avatarError = true"
+        />
+        <span
+          v-else
+          class="flex h-full w-full items-center justify-center bg-primary-600 font-heading text-xs font-bold text-white"
+          :aria-label="`Dikerjakan oleh ${memberName || 'Anggota Tim'}`"
+        >
+          {{ memberInitials || '?' }}
+        </span>
+      </div>
     </div>
 
     <!-- Konten Card -->
