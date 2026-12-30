@@ -48,15 +48,14 @@ onMounted(() => {
           id="home-hero-heading"
           class="mt-5 font-heading text-3xl font-extrabold leading-[1.15] tracking-tight text-white md:text-4xl lg:text-5xl"
         >
-          Halo, Kami Adalah
+          Halo, kami 
           <span class="bg-gradient-to-r from-primary-200 via-white to-secondary-200 bg-clip-text text-transparent">
-            Tim Kelompok 5
+            Kelompok 5!
           </span>
         </h1>
 
         <p class="mt-4 max-w-2xl font-body text-base leading-relaxed text-neutral-300 md:text-lg">
-          Tim kolaboratif lintas keahlian Programming, IT Governance, dan UI/UX yang membangun
-          portofolio proyek digital terstruktur, responsif, dan teruji kualitasnya.
+          Kami berkolaborasi di bidang Programming, IT Governance, dan UI/UX untuk menciptakan berbagai karya digital yang menarik dan teruji kualitasnya!
         </p>
 
         <div class="mt-8 flex flex-wrap items-center gap-3.5">
