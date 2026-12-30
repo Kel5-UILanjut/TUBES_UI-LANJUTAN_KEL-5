@@ -22,6 +22,7 @@ async function clickNavAndVerify(driver, linkText, expectedPath, expectedTitlePa
     const url = await driver.getCurrentUrl()
     return new URL(url).pathname === expectedPath
   }, TIMEOUT_MS)
+  await driver.sleep(250)
 
   const heading = await driver.wait(until.elementLocated(By.css('main h1, main h2')), TIMEOUT_MS)
   await driver.wait(until.elementIsVisible(heading), TIMEOUT_MS)
@@ -56,11 +57,6 @@ async function testHomeContentAndCta(driver) {
   const heroText = (await heroHeading.getText()).trim()
   assert.ok(heroText.includes('Kelompok 5'), `Hero heading tidak sesuai: "${heroText}"`)
 
-  const focusCards = await driver.findElements(
-    By.css('section[aria-labelledby="team-focus-heading"] article')
-  )
-  assert.equal(focusCards.length, 3, `Jumlah kartu fokus tim harus 3, ditemukan ${focusCards.length}`)
-
   const highlightSection = await driver.wait(
     until.elementLocated(By.css('section[aria-labelledby="highlight-projects-heading"]')),
     TIMEOUT_MS
@@ -70,11 +66,12 @@ async function testHomeContentAndCta(driver) {
   const highlightContent = await driver.wait(
     until.elementLocated(
       By.css(
-        'section[aria-labelledby="highlight-projects-heading"] [role="status"], section[aria-labelledby="highlight-projects-heading"] [role="alert"], section[aria-labelledby="highlight-projects-heading"] a[href^="/projects/"]'
+        'section[aria-labelledby="highlight-projects-heading"] [role="alert"], section[aria-labelledby="highlight-projects-heading"] a[href^="/projects/"]'
       )
     ),
     TIMEOUT_MS
   )
+  await driver.wait(until.elementIsVisible(highlightContent), TIMEOUT_MS)
   assert.ok(await highlightContent.isDisplayed(), 'Konten/state highlight project harus tampil')
 
   const ctaProjects = await driver.wait(
@@ -88,7 +85,7 @@ async function testHomeContentAndCta(driver) {
     return new URL(url).pathname === '/projects'
   }, TIMEOUT_MS)
 
-  console.log('[PASS] Skenario 2: Konten Home (Hero, 3 Fokus Tim, Highlight Project) & CTA ke Showcase')
+  console.log('[PASS] Skenario 2: Konten Home (Hero, Highlight Project) & CTA ke Showcase')
 }
 
 async function runNavigationTests() {

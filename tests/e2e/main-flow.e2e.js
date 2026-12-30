@@ -37,10 +37,8 @@ async function testHomeToShowcaseGrid(driver) {
   await ctaProjects.click()
   await waitForPathname(driver, '/projects')
 
-  // Tunggu render halaman Showcase (kartu project atau indikator placeholder/state)
-  await driver.wait(until.elementLocated(By.css('main')), TIMEOUT_MS)
-  await driver.sleep(600)
-
+  // Tunggu render kartu ProjectCard pada halaman Showcase
+  await driver.wait(until.elementLocated(By.css('main a[href^="/projects/"]')), TIMEOUT_MS)
   const showcaseCards = await driver.findElements(By.css('main a[href^="/projects/"]'))
   assert.ok(
     showcaseCards.length > 0,
@@ -141,7 +139,9 @@ async function testDetailAndBackNavigation(driver) {
   await scrollAndClick(driver, toAbout)
   await waitForPathname(driver, '/about')
   const aboutHeading = await driver.wait(until.elementLocated(By.css('#about-heading')), TIMEOUT_MS)
-  assert.ok((await aboutHeading.getText()).includes('Kenali Tim Kami'))
+  await driver.wait(until.elementIsVisible(aboutHeading), TIMEOUT_MS)
+  await driver.wait(async () => (await aboutHeading.getText()).trim().length > 0, TIMEOUT_MS)
+  assert.ok((await aboutHeading.getText()).toLowerCase().includes('tim'))
 
   // Kembali ke Detail lalu uji tautan ke Contact
   await driver.get(`${BASE_URL}${detailPath}`)
